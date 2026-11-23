@@ -123,6 +123,11 @@ router.post('/forgot-password', async (req, res, next) => {
       : user.email;
 
     const emailResult = await sendResetPasswordEmail(destinationEmail, resetUrl);
+    if (!emailResult.success) {
+      return res.status(503).json({
+        error: 'Le service de réinitialisation est temporairement indisponible',
+      });
+    }
 
     res.json({
       message: `Un email de réinitialisation a été envoyé à ${destinationEmail}`,

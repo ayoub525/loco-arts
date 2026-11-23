@@ -160,3 +160,12 @@ loco projet/
 3. **Frontend Client** :
    - Lancez `npm run build` dans `client/`.
    - Déployez le dossier `client/dist` sur Vercel, Netlify, Cloudflare Pages ou servez-le via NGINX.
+
+### Réinitialisation du mot de passe en production
+
+La réinitialisation utilise un lien valable une heure envoyé par SMTP. Sur Render,
+renseignez les variables secrètes `SMTP_USER` et `SMTP_PASS` dans le service
+`loco-arts-api` (avec un mot de passe d'application Gmail si vous utilisez Gmail).
+`SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587` et `CLIENT_URL` sont déjà définis dans
+`render.yaml`. Sans ces identifiants SMTP, la demande est refusée explicitement :
+aucun email simulé n'est considéré comme une réinitialisation réussie en production.

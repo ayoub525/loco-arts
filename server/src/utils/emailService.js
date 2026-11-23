@@ -7,8 +7,6 @@ export async function sendResetPasswordEmail(toEmail, resetUrl) {
   const smtpPort = parseInt(process.env.SMTP_PORT || '587');
 
   console.log(`[EmailService] Préparation de l'envoi d'email à : ${toEmail}`);
-  console.log(`[EmailService] Lien de réinitialisation : ${resetUrl}`);
-
   const htmlContent = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e5e5e5; background-color: #ffffff;">
       <div style="text-align: center; padding-bottom: 20px; border-bottom: 2px solid #000;">
@@ -44,33 +42,40 @@ export async function sendResetPasswordEmail(toEmail, resetUrl) {
     </div>
   `;
 
-  if (smtpUser && smtpPass) {
-    try {
-      const transporter = nodemailer.createTransport({
-        host: smtpHost,
-        port: smtpPort,
-        secure: smtpPort === 465,
-        auth: {
-          user: smtpUser,
-          pass: smtpPass,
-        },
-      });
-
-      const info = await transporter.sendMail({
-        from: `"LOCO Arts" <${smtpUser}>`,
-        to: toEmail,
-        subject: 'Réinitialisation de votre mot de passe - LOCO Arts',
-        html: htmlContent,
-      });
-
-      console.log(`[EmailService] Email envoyé avec succès : ${info.messageId}`);
-      return { success: true, messageId: info.messageId };
-    } catch (err) {
-      console.error(`[EmailService] Erreur lors de l'envoi SMTP :`, err.message);
-      return { success: false, error: err.message, fallbackUrl: resetUrl };
+  if (!smtpUser || !smtpPass) {
+    if (process.env.NODE_ENV === 'production') {
+      return {
+        success: false,
+        error: 'Le service email SMTP doit être configuré en production',
+      };
     }
-  } else {
-    console.log(`[EmailService] Aucun compte SMTP configuré. Email simulé.`);
+
+    console.log('[EmailService] Aucun compte SMTP configuré. Email simulé en développement.');
     return { success: true, simulated: true, resetUrl };
+  }
+
+  try {
+    const transporter = nodemailer.createTransport({
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpPort === 465,
+      auth: {
+        user: smtpUser,
+        pass: smtpPass,
+      },
+    });
+
+    const info = await transporter.sendMail({
+      from: `"LOCO Arts" <${smtpUser}>`,
+      to: toEmail,
+      subject: 'Réinitialisation de votre mot de passe - LOCO Arts',
+      html: htmlContent,
+    });
+
+    console.log(`[EmailService] Email envoyé avec succès : ${info.messageId}`);
+    return { success: true, messageId: info.messageId };
+  } catch (err) {
+    console.error(`[EmailService] Erreur lors de l'envoi SMTP :`, err.message);
+    return { success: false, error: err.message };
   }
 }
