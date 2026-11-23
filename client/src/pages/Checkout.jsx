@@ -143,6 +143,16 @@ export default function Checkout() {
                 <span>{t('cart.total')}</span><span>{total.toFixed(2)} TND</span>
               </div>
             </div>
+
+            <div className="bg-white p-3.5 border border-black mt-4 text-xs space-y-1">
+              <p className="font-heading font-bold text-black flex items-center gap-1.5 text-xs">
+                <span>⏱️</span> Délai de fabrication & livraison
+              </p>
+              <p className="text-[11px] text-gray-600 leading-normal">
+                Ce produit se livre sous <strong>7 jours au maximum</strong> car chaque commande est personnalisée et confectionnée directement à la main après validation (ce n'est pas un stock préfabriqué).
+              </p>
+            </div>
+
             <button type="submit" disabled={submitting} className="btn-primary w-full mt-6 disabled:opacity-50">
               {submitting ? t('common.loading') : t('checkout.placeOrder')}
             </button>

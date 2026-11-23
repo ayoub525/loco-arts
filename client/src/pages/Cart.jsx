@@ -77,6 +77,15 @@ export default function Cart() {
               <span className="font-heading font-bold">{t('cart.total')}</span>
               <span className="font-heading font-black">{total.toFixed(2)} TND</span>
             </div>
+
+            <div className="bg-white p-3 border border-gray-200 mt-4 text-xs text-gray-700 space-y-1">
+              <p className="font-heading font-bold text-black flex items-center gap-1.5">
+                <span>⏱️</span> Confection à la commande
+              </p>
+              <p className="text-[11px] text-gray-500 leading-normal">
+                Livraison sous <strong>7 jours au maximum</strong> : chaque paire est personnalisée et confectionnée à la main après validation (pas de stock préfabriqué).
+              </p>
+            </div>
           </div>
           <Link to="/commande" className="btn-primary block text-center mt-6 w-full">{t('cart.checkout')}</Link>
           <Link to="/boutique" className="block text-center text-sm text-gray-500 hover:text-black mt-3">{t('cart.continueShopping')}</Link>

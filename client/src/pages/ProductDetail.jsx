@@ -175,6 +175,19 @@ export default function ProductDetail() {
           >
             {!hasStock ? t('product.soldOut') : !selectedSize ? t('product.selectSize') : t('product.addToCart')}
           </button>
+
+          {/* Confection sur mesure - pas de stock */}
+          <div className="mt-6 p-4 border border-black bg-gray-50 flex items-start gap-3 text-xs leading-relaxed text-gray-800">
+            <span className="text-xl">⏱️</span>
+            <div>
+              <span className="font-heading font-bold uppercase block text-black mb-1 tracking-wide">
+                Confection sur commande · Livraison sous 7 jours maximum
+              </span>
+              <p className="text-gray-600">
+                Ce produit se livre sous <strong>7 jours au maximum</strong> car chaque commande est personnalisée et travaillée directement après validation par nos artisans (il ne s'agit pas d'un stock préfabriqué).
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
