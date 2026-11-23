@@ -37,8 +37,8 @@ export default function ResetPassword() {
     if (password !== confirmPassword) {
       return toast.error('Les deux mots de passe ne correspondent pas');
     }
-    if (password.length < 6) {
-      return toast.error('Le mot de passe doit comporter au moins 6 caractères');
+    if (password.length < 8) {
+      return toast.error('Le mot de passe doit comporter au moins 8 caractères');
     }
 
     setLoading(true);
@@ -87,8 +87,8 @@ export default function ResetPassword() {
             <input
               type="password"
               required
-              minLength={6}
-              placeholder="Minimum 6 caractères"
+              minLength={8}
+              placeholder="Minimum 8 caractères"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-black"

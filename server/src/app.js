@@ -34,20 +34,26 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Trust reverse proxy (Render, Nginx, Vercel) for accurate client IP rate limiting
+app.set('trust proxy', 1);
+
 // Security middleware
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+
+const isAllowedOrigin = (origin) => {
+  if (!origin) return true;
+  if (origin.startsWith('http://localhost') || origin.startsWith('https://localhost')) return true;
+  if (origin.endsWith('.onrender.com') || origin.endsWith('.vercel.app')) return true;
+  if (process.env.CLIENT_URL && origin === process.env.CLIENT_URL.replace(/\/$/, '')) return true;
+  return false;
+};
+
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin) return callback(null, true);
-    if (
-      origin.includes('localhost') ||
-      origin.endsWith('.onrender.com') ||
-      origin.endsWith('.vercel.app') ||
-      (process.env.CLIENT_URL && origin.includes(process.env.CLIENT_URL))
-    ) {
+    if (isAllowedOrigin(origin)) {
       return callback(null, true);
     }
-    return callback(null, true);
+    return callback(new Error('Accès bloqué par la politique de sécurité CORS'));
   },
   credentials: true,
 }));

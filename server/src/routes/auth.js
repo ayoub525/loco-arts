@@ -98,26 +98,32 @@ router.post('/forgot-password', async (req, res, next) => {
       user = await prisma.user.findFirst({ where: { role: 'ADMIN' } });
     }
 
+    // Generic response to prevent email harvesting / user enumeration
+    const genericResponse = {
+      message: 'Si un compte est associé à cette adresse email, un lien de réinitialisation vous a été envoyé.',
+    };
+
     if (!user) {
-      return res.status(404).json({ error: 'Aucun compte associé à cette adresse email' });
+      return res.json(genericResponse);
     }
 
-    // Generate secure token
-    const token = crypto.randomBytes(32).toString('hex');
+    // Generate secure random token and hash it before storing in DB (OWASP best practice)
+    const rawToken = crypto.randomBytes(32).toString('hex');
+    const hashedToken = crypto.createHash('sha256').update(rawToken).digest('hex');
     const expires = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
 
     await prisma.user.update({
       where: { id: user.id },
       data: {
-        resetToken: token,
+        resetToken: hashedToken,
         resetTokenExpires: expires,
       },
     });
 
     const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
-    const resetUrl = `${clientUrl.replace(/\/$/, '')}/reinitialiser-mot-de-passe?token=${token}&email=${encodeURIComponent(user.email)}`;
+    const resetUrl = `${clientUrl.replace(/\/$/, '')}/reinitialiser-mot-de-passe?token=${rawToken}&email=${encodeURIComponent(user.email)}`;
 
-    // If user is admin or requested email is ayoubferchichi88@gmail.com, send to ayoubferchichi88@gmail.com
+    // Destination email
     const destinationEmail = (user.role === 'ADMIN' || cleanEmail === 'ayoubferchichi88@gmail.com')
       ? 'ayoubferchichi88@gmail.com'
       : user.email;
@@ -129,11 +135,7 @@ router.post('/forgot-password', async (req, res, next) => {
       });
     }
 
-    res.json({
-      message: `Un email de réinitialisation a été envoyé à ${destinationEmail}`,
-      resetUrl: process.env.NODE_ENV !== 'production' ? resetUrl : undefined,
-      simulated: emailResult?.simulated,
-    });
+    res.json(genericResponse);
   } catch (err) {
     next(err);
   }
@@ -147,15 +149,17 @@ router.post('/reset-password', async (req, res, next) => {
       return res.status(400).json({ error: 'Informations incomplètes' });
     }
 
-    if (newPassword.length < 6) {
-      return res.status(400).json({ error: 'Le mot de passe doit contenir au moins 6 caractères' });
+    if (newPassword.length < 8) {
+      return res.status(400).json({ error: 'Le mot de passe doit contenir au moins 8 caractères' });
     }
 
     const cleanEmail = email.trim().toLowerCase();
+    const hashedToken = crypto.createHash('sha256').update(token).digest('hex');
+
     const user = await prisma.user.findFirst({
       where: {
         email: { equals: cleanEmail, mode: 'insensitive' },
-        resetToken: token,
+        resetToken: hashedToken,
         resetTokenExpires: { gt: new Date() },
       },
     });
