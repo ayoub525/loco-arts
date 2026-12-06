@@ -69,13 +69,12 @@ export default function AdminCategories() {
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <h1 className="font-heading font-black text-3xl">{t('admin.categories')}</h1>
-        <p className="text-gray-500 text-sm">Organisez les collections de la boutique</p>
+        <h1 className="font-heading font-black text-3xl text-white">{t('admin.categories')}</h1>
+        <p className="text-neutral-400 text-sm">Organisez les collections de la boutique</p>
       </div>
 
-      {/* Add form */}
-      <form onSubmit={handleCreate} className="border border-gray-200 bg-white p-6 space-y-4">
-        <h2 className="font-heading font-bold text-sm uppercase tracking-wide">{t('admin.addCategory')}</h2>
+      <form onSubmit={handleCreate} className="dark-card p-6 space-y-4">
+        <h2 className="font-heading font-bold text-sm uppercase tracking-wide text-white">{t('admin.addCategory')}</h2>
         <div className="flex gap-4">
           <input
             type="text"
@@ -83,7 +82,7 @@ export default function AdminCategories() {
             placeholder="Ex: Bottines, Chaussons..."
             value={newCategoryName}
             onChange={(e) => setNewCategoryName(e.target.value)}
-            className="border border-gray-200 px-4 py-2.5 text-sm focus:outline-none focus:border-black flex-1"
+            className="dark-input px-4 py-2.5 text-sm flex-1"
           />
           <button type="submit" disabled={createMutation.isPending} className="btn-primary text-xs py-2.5 px-6">
             Ajouter
@@ -91,13 +90,12 @@ export default function AdminCategories() {
         </div>
       </form>
 
-      {/* Categories List */}
       {isLoading ? (
         <div className="space-y-2">
           {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-12 w-full" />)}
         </div>
       ) : (
-        <div className="border border-gray-200 bg-white divide-y divide-gray-100">
+        <div className="dark-card divide-y divide-neutral-800">
           {categories?.map((c) => (
             <div key={c.id} className="p-4 flex items-center justify-between gap-4">
               {editingId === c.id ? (
@@ -106,7 +104,7 @@ export default function AdminCategories() {
                     type="text"
                     value={editingName}
                     onChange={(e) => setEditingName(e.target.value)}
-                    className="border border-gray-200 px-3 py-1.5 text-sm focus:outline-none focus:border-black flex-1"
+                    className="dark-input px-3 py-1.5 text-sm flex-1"
                   />
                   <button onClick={() => handleUpdate(c.id)} className="btn-primary text-[10px] px-3 py-1.5">
                     {t('admin.save')}
@@ -118,21 +116,21 @@ export default function AdminCategories() {
               ) : (
                 <>
                   <div>
-                    <h3 className="font-heading font-bold text-base">{c.name}</h3>
-                    <p className="text-xs text-gray-500">
+                    <h3 className="font-heading font-bold text-base text-white">{c.name}</h3>
+                    <p className="text-xs text-neutral-400">
                       Slug: /{c.slug} · {c._count?.products || 0} produit(s)
                     </p>
                   </div>
                   <div className="flex gap-4 text-xs font-heading font-bold">
                     <button
                       onClick={() => { setEditingId(c.id); setEditingName(c.name); }}
-                      className="underline hover:text-gray-600"
+                      className="underline text-neutral-300 hover:text-white"
                     >
                       {t('admin.edit')}
                     </button>
                     <button
                       onClick={() => handleDelete(c.id, c._count?.products || 0)}
-                      className="text-red-600 hover:text-red-800"
+                      className="text-red-400 hover:text-red-300"
                     >
                       {t('admin.delete')}
                     </button>

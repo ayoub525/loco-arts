@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import api from '../../lib/axios';
 import toast from 'react-hot-toast';
+import logoMark from '../../assets/logo-mark.png';
 
 export default function ResetPassword() {
   const [searchParams] = useSearchParams();
@@ -18,10 +19,10 @@ export default function ResetPassword() {
   if (!token || !email) {
     return (
       <div className="container-custom section-padding max-w-md mx-auto text-center">
-        <div className="border border-red-200 bg-red-50 p-6 md:p-8 space-y-4">
+        <div className="border border-red-800 bg-red-950/40 p-6 md:p-8 space-y-4">
           <div className="text-4xl">⚠️</div>
-          <h1 className="font-heading font-black text-2xl text-red-900">Lien invalide</h1>
-          <p className="text-sm text-red-700">
+          <h1 className="font-heading font-black text-2xl text-red-300">Lien invalide</h1>
+          <p className="text-sm text-red-200/80">
             Ce lien de réinitialisation est incomplet ou invalide. Veuillez effectuer une nouvelle demande.
           </p>
           <Link to="/mot-de-passe-oublie" className="btn-primary inline-block text-xs py-3 px-6 mt-2">
@@ -62,18 +63,19 @@ export default function ResetPassword() {
 
   return (
     <div className="container-custom section-padding max-w-md mx-auto">
-      <h1 className="font-heading font-black text-3xl md:text-4xl mb-4 text-center">
+      <img src={logoMark} alt="LOCO Arts" className="w-12 h-12 object-contain mx-auto mb-4 opacity-80" />
+      <h1 className="font-heading font-black text-3xl md:text-4xl mb-4 text-center text-white">
         Nouveau mot de passe
       </h1>
-      <p className="text-gray-500 text-sm text-center mb-8">
-        Compte : <span className="font-semibold text-black">{email}</span>
+      <p className="text-neutral-400 text-sm text-center mb-8">
+        Compte : <span className="font-semibold text-white">{email}</span>
       </p>
 
       {success ? (
-        <div className="border border-green-200 bg-green-50 p-6 md:p-8 space-y-4 text-center animate-fade-in">
+        <div className="border border-emerald-800 bg-emerald-950/30 p-6 md:p-8 space-y-4 text-center animate-fade-in">
           <div className="text-5xl">✅</div>
-          <h2 className="font-heading font-bold text-xl text-green-900">Mot de passe réinitialisé !</h2>
-          <p className="text-sm text-green-800">
+          <h2 className="font-heading font-bold text-xl text-emerald-300">Mot de passe réinitialisé !</h2>
+          <p className="text-sm text-emerald-200/80">
             Votre nouveau mot de passe a été enregistré avec succès. Redirection vers la page de connexion...
           </p>
           <Link to="/connexion" className="btn-primary inline-block text-xs py-3 px-6 mt-4">
@@ -81,9 +83,9 @@ export default function ResetPassword() {
           </Link>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="border border-gray-200 p-6 md:p-8 space-y-4 bg-white">
+        <form onSubmit={handleSubmit} className="dark-card p-6 md:p-8 space-y-4">
           <div>
-            <label className="block text-sm font-semibold mb-1">Nouveau mot de passe</label>
+            <label className="block text-sm font-semibold mb-1 text-neutral-300">Nouveau mot de passe</label>
             <input
               type="password"
               required
@@ -91,28 +93,24 @@ export default function ResetPassword() {
               placeholder="Minimum 8 caractères"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-black"
+              className="w-full dark-input px-4 py-3 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-semibold mb-1">Confirmer le mot de passe</label>
+            <label className="block text-sm font-semibold mb-1 text-neutral-300">Confirmer le mot de passe</label>
             <input
               type="password"
               required
-              minLength={6}
+              minLength={8}
               placeholder="Répétez votre nouveau mot de passe"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-black"
+              className="w-full dark-input px-4 py-3 text-sm"
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="btn-primary w-full py-3 mt-4 text-xs tracking-wider"
-          >
+          <button type="submit" disabled={loading} className="btn-primary w-full py-3 mt-4 text-xs tracking-wider">
             {loading ? 'Modification...' : 'Enregistrer le nouveau mot de passe'}
           </button>
         </form>

@@ -31,7 +31,7 @@
     "renovationDesc": "Redonnez vie à vos chaussures préférées avec notre service de rénovation expert.",
     "repair": "Réparation",
     "repairDesc": "Réparation professionnelle pour prolonger la vie de vos chaussures.",
-    "freeShipping": "Confection artisanale sur commande · Livraison sous 7 jours au maximum"
+    "freeShipping": "Livraison sous 48 heures partout en Tunisie · Tarif unique : 8 DT"
   },
   "shop": {
     "title": "Boutique",
@@ -76,7 +76,7 @@
     "total": "Total",
     "checkout": "Passer la commande",
     "remove": "Supprimer",
-    "freeShippingNote": "Livraison gratuite dès {{threshold}} TND"
+    "freeShippingNote": "Livraison rapide sous 48 heures partout en Tunisie : 8 DT"
   },
   "checkout": {
     "title": "Finaliser la commande",
@@ -103,7 +103,7 @@
     "orderNumber": "N° de commande",
     "trackOrder": "Suivre ma commande",
     "continueShopping": "Continuer mes achats",
-    "estimatedDelivery": "Chaque commande est personnalisée et confectionnée directement à la main après validation (pas de stock préfabriqué). Le produit vous sera livré sous 7 jours au maximum."
+    "estimatedDelivery": "Votre commande est prise en charge par notre atelier à Tunis. Elle vous sera livrée sous 48 heures partout en Tunisie (frais de livraison : 8 DT)."
   },
   "track": {
     "title": "Suivre ma commande",
@@ -252,20 +252,20 @@
       "localDesc": "Fièrement fabriqué en Tunisie, soutenant l'artisanat local."
     },
     "shipping": {
-      "title": "Livraison & Confection",
-      "deliveryTitle": "Confection Sur Mesure & Délais",
-      "deliveryText": "Nos chaussures ne sont pas issues d'un stock préfabriqué. Chaque commande est personnalisée et travaillée à la main par nos artisans à Tunis directement après votre commande. Le produit vous est livré sous 7 jours au maximum dans toute la Tunisie.",
-      "deliveryFee": "Livraison sécurisée dans les 24 gouvernorats tunisiens · Délai : 7 jours maximum",
+      "title": "Livraison & Retours",
+      "deliveryTitle": "Livraison Express 48 Heures · 8 DT",
+      "deliveryText": "Toutes vos commandes LOCO Arts sont préparées avec soin dans notre atelier à Tunis et livrées partout en Tunisie dans un délai de 48 heures.",
+      "deliveryFee": "Tarif unique de livraison : 8 DT dans les 24 gouvernorats · Délai : 48 heures",
       "returnsTitle": "Retours & Échanges",
-      "returnsText": "Chaque paire étant confectionnée sur mesure à votre demande, nous veillons à la conformité exacte de votre pointure. Pour toute question ou ajustement après réception, notre atelier reste à votre entière disposition.",
+      "returnsText": "Si la pointure ne convient pas, vous pouvez demander un échange sous 48h après réception (chaussures non portées, dans leur emballage d'origine).",
       "contact": "Pour toute demande concernant votre commande, contactez-nous directement par téléphone ou par email."
     },
     "faq": {
       "title": "Questions Fréquentes",
       "items": [
         { "q": "Comment passer commande ?", "a": "Parcourez notre collection, choisissez votre modèle et votre pointure, ajoutez au panier et confirmez votre adresse. Le paiement se fait à la livraison." },
-        { "q": "Quels sont les délais de livraison ?", "a": "Le produit est livré sous 7 jours au maximum, car chaque commande est personnalisée et travaillée directement à la main après votre commande (pas de stock préfabriqué)." },
-        { "q": "Pourquoi un délai de 7 jours ?", "a": "Nos chaussures ne sont pas stockées à l'avance. Chaque paire est confectionnée individuellement par nos artisans dès la réception de votre commande afin de garantir un travail soigné et sur mesure." },
+        { "q": "Quels sont les délais et frais de livraison ?", "a": "La livraison s'effectue sous 48 heures partout en Tunisie pour un tarif unique de 8 DT (8 TND)." },
+        { "q": "Dans quelles villes livrez-vous ?", "a": "Nous livrons dans les 24 gouvernorats de la Tunisie sous 48 heures directement à votre adresse." },
         { "q": "Comment suivre ma commande ?", "a": "Utilisez la page 'Suivre ma commande' avec votre numéro de commande et votre téléphone." },
         { "q": "Proposez-vous des chaussures sur mesure ?", "a": "Oui ! Notre service Custom Arts vous permet de créer votre propre design unique. Contactez-nous pour concrétiser votre projet." },
         { "q": "Les tailles sont-elles standards ?", "a": "Nos chaussures suivent les pointures européennes standards (du 36 au 46)." }

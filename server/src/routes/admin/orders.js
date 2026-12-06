@@ -10,7 +10,7 @@ const router = Router();
 // List orders with filters
 router.get('/', async (req, res, next) => {
   try {
-    const { status, dateFrom, dateTo, governorate, search, page = 1, limit = 20 } = req.query;
+    const { status, dateFrom, dateTo, governorate, search, sort = 'desc', page = 1, limit = 20 } = req.query;
     const where = {};
 
     if (status) where.status = status;
@@ -30,6 +30,7 @@ router.get('/', async (req, res, next) => {
       ];
     }
 
+    const sortOrder = sort === 'asc' ? 'asc' : 'desc';
     const skip = (parseInt(page) - 1) * parseInt(limit);
     const [orders, total] = await Promise.all([
       prisma.order.findMany({
@@ -37,10 +38,19 @@ router.get('/', async (req, res, next) => {
         include: {
           user: { select: { name: true, email: true, phone: true } },
           address: true,
-          items: true,
+          items: {
+            include: {
+              product: {
+                select: {
+                  slug: true,
+                  images: { take: 1, orderBy: { sortOrder: 'asc' } },
+                },
+              },
+            },
+          },
           shipment: true,
         },
-        orderBy: { createdAt: 'desc' },
+        orderBy: { createdAt: sortOrder },
         skip,
         take: parseInt(limit),
       }),
@@ -197,6 +207,19 @@ router.post('/:id/shipment', validate(shipmentSchema), async (req, res, next) =>
       },
     });
     res.json(shipment);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Delete order (e.g., completed/finished order)
+router.delete('/:id', async (req, res, next) => {
+  try {
+    const order = await prisma.order.findUnique({ where: { id: req.params.id } });
+    if (!order) return res.status(404).json({ error: 'Commande non trouvée' });
+
+    await prisma.order.delete({ where: { id: req.params.id } });
+    res.json({ message: `Commande ${order.orderNumber} supprimée` });
   } catch (err) {
     next(err);
   }

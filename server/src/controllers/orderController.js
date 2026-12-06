@@ -23,15 +23,13 @@ export async function createOrder(req, res, next) {
       paymentMethod, notes, items,
     } = req.body;
 
-    // Get delivery fee from settings
+    // Get flat delivery fee from settings (default 8 TND)
     const deliverySetting = await prisma.setting.findUnique({ where: { key: 'deliveryFee' } });
-    const freeThresholdSetting = await prisma.setting.findUnique({ where: { key: 'freeShippingThreshold' } });
-    const deliveryFeeValue = parseFloat(deliverySetting?.value || '8');
-    const freeThreshold = parseFloat(freeThresholdSetting?.value || '200');
+    const parsedFee = parseFloat(deliverySetting?.value || '8');
+    const deliveryFee = Number.isFinite(parsedFee) ? parsedFee : 8;
 
     // Calculate subtotal
     const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    const deliveryFee = subtotal >= freeThreshold ? 0 : deliveryFeeValue;
     const total = subtotal + deliveryFee;
 
     const order = await prisma.$transaction(async (tx) => {

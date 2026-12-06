@@ -26,7 +26,7 @@ export default function OrderDetail() {
   if (!order) {
     return (
       <div className="container-custom section-padding text-center">
-        <p className="text-gray-500 mb-4">Commande introuvable.</p>
+        <p className="text-neutral-400 mb-4">Commande introuvable.</p>
         <Link to="/compte/commandes" className="btn-secondary text-sm">Mes commandes</Link>
       </div>
     );
@@ -36,11 +36,11 @@ export default function OrderDetail() {
     <div className="container-custom section-padding max-w-3xl mx-auto space-y-8">
       <div className="flex flex-wrap justify-between items-center gap-4">
         <div>
-          <Link to="/compte/commandes" className="text-xs uppercase font-heading font-bold text-gray-500 hover:text-black mb-2 inline-block">
+          <Link to="/compte/commandes" className="text-xs uppercase font-heading font-bold text-neutral-400 hover:text-white mb-2 inline-block">
             ← Retour à mes commandes
           </Link>
-          <h1 className="font-heading font-black text-2xl md:text-3xl">Commande {order.orderNumber}</h1>
-          <p className="text-xs text-gray-500 mt-1">
+          <h1 className="font-heading font-black text-2xl md:text-3xl text-white">Commande {order.orderNumber}</h1>
+          <p className="text-xs text-neutral-400 mt-1">
             Passée le {new Date(order.createdAt).toLocaleDateString('fr-TN')}
           </p>
         </div>
@@ -48,43 +48,43 @@ export default function OrderDetail() {
       </div>
 
       {order.shipment && (
-        <div className="border border-gray-200 p-6 bg-gray-50 space-y-2">
-          <h3 className="font-heading font-bold text-sm uppercase tracking-wide">Suivi d'expédition</h3>
-          <p className="text-sm"><span className="text-gray-500">Transporteur :</span> {order.shipment.company}</p>
-          <p className="text-sm"><span className="text-gray-500">N° de suivi :</span> <span className="font-mono font-bold">{order.shipment.trackingNumber}</span></p>
+        <div className="dark-card p-6 space-y-2">
+          <h3 className="font-heading font-bold text-sm uppercase tracking-wide text-white">Suivi d'expédition</h3>
+          <p className="text-sm text-neutral-300"><span className="text-neutral-500">Transporteur :</span> {order.shipment.company}</p>
+          <p className="text-sm text-neutral-300"><span className="text-neutral-500">N° de suivi :</span> <span className="font-mono font-bold text-white">{order.shipment.trackingNumber}</span></p>
           {order.shipment.shippedAt && (
-            <p className="text-xs text-gray-500">Expédié le {new Date(order.shipment.shippedAt).toLocaleDateString('fr-TN')}</p>
+            <p className="text-xs text-neutral-500">Expédié le {new Date(order.shipment.shippedAt).toLocaleDateString('fr-TN')}</p>
           )}
         </div>
       )}
 
-      <div className="border border-gray-200 p-6 bg-white">
-        <h3 className="font-heading font-bold text-sm uppercase tracking-wide mb-4">Articles commandés</h3>
-        <div className="divide-y divide-gray-100">
+      <div className="dark-card p-6">
+        <h3 className="font-heading font-bold text-sm uppercase tracking-wide mb-4 text-white">Articles commandés</h3>
+        <div className="divide-y divide-neutral-800">
           {order.items?.map((item) => (
             <div key={item.id} className="py-3 flex justify-between items-center text-sm">
               <div>
-                <p className="font-semibold">{item.name}</p>
-                <p className="text-xs text-gray-500">Taille: {item.size} {item.color && `· ${item.color}`}</p>
+                <p className="font-semibold text-white">{item.name}</p>
+                <p className="text-xs text-neutral-400">Taille: {item.size} {item.color && `· ${item.color}`}</p>
               </div>
               <div className="text-right">
-                <p className="font-semibold">{item.price * item.quantity} TND</p>
-                <p className="text-xs text-gray-500">{item.quantity} × {item.price} TND</p>
+                <p className="font-semibold text-white">{item.price * item.quantity} TND</p>
+                <p className="text-xs text-neutral-500">{item.quantity} × {item.price} TND</p>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="border-t border-gray-200 mt-6 pt-4 space-y-2 text-sm">
-          <div className="flex justify-between text-gray-600">
+        <div className="border-t border-neutral-800 mt-6 pt-4 space-y-2 text-sm">
+          <div className="flex justify-between text-neutral-400">
             <span>Sous-total</span>
             <span>{order.subtotal.toFixed(2)} TND</span>
           </div>
-          <div className="flex justify-between text-gray-600">
-            <span>Livraison</span>
+          <div className="flex justify-between text-neutral-400">
+            <span>Livraison (48h)</span>
             <span>{order.deliveryFee === 0 ? 'Gratuit' : `${order.deliveryFee.toFixed(2)} TND`}</span>
           </div>
-          <div className="flex justify-between font-heading font-bold text-lg pt-2 border-t border-gray-100">
+          <div className="flex justify-between font-heading font-bold text-lg pt-2 border-t border-neutral-800 text-white">
             <span>Total</span>
             <span>{order.total.toFixed(2)} TND</span>
           </div>
@@ -92,12 +92,12 @@ export default function OrderDetail() {
       </div>
 
       {order.address && (
-        <div className="border border-gray-200 p-6 bg-white">
-          <h3 className="font-heading font-bold text-sm uppercase tracking-wide mb-3">Adresse de livraison</h3>
-          <p className="text-sm font-semibold">{order.address.fullName}</p>
-          <p className="text-sm text-gray-600">{order.address.address}</p>
-          <p className="text-sm text-gray-600">{order.address.city}, {order.address.governorate}</p>
-          <p className="text-sm text-gray-600 mt-2">📞 {order.address.phone}</p>
+        <div className="dark-card p-6">
+          <h3 className="font-heading font-bold text-sm uppercase tracking-wide mb-3 text-white">Adresse de livraison</h3>
+          <p className="text-sm font-semibold text-white">{order.address.fullName}</p>
+          <p className="text-sm text-neutral-400">{order.address.address}</p>
+          <p className="text-sm text-neutral-400">{order.address.city}, {order.address.governorate}</p>
+          <p className="text-sm text-neutral-300 mt-2">📞 {order.address.phone}</p>
         </div>
       )}
     </div>

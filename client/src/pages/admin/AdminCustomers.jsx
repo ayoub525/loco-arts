@@ -19,17 +19,17 @@ export default function AdminCustomers() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-heading font-black text-3xl">{t('admin.customers')}</h1>
-        <p className="text-gray-500 text-sm">Liste des clients enregistrés et historique de dépenses</p>
+        <h1 className="font-heading font-black text-3xl text-white">{t('admin.customers')}</h1>
+        <p className="text-neutral-400 text-sm">Liste des clients enregistrés et historique de dépenses</p>
       </div>
 
-      <div className="bg-white p-4 border border-gray-200">
+      <div className="dark-card p-4">
         <input
           type="text"
           placeholder="Rechercher par nom, email ou téléphone..."
           value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-          className="w-full border border-gray-200 px-4 py-2 text-sm focus:outline-none focus:border-black"
+          className="w-full dark-input px-4 py-2 text-sm"
         />
       </div>
 
@@ -38,9 +38,9 @@ export default function AdminCustomers() {
           {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-14 w-full" />)}
         </div>
       ) : data?.customers?.length > 0 ? (
-        <div className="border border-gray-200 bg-white overflow-x-auto">
+        <div className="dark-card overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-gray-50 border-b border-gray-200 uppercase font-heading text-xs text-gray-500">
+            <thead className="bg-black border-b border-neutral-800 uppercase font-heading text-xs text-neutral-400">
               <tr>
                 <th className="p-4">Nom</th>
                 <th className="p-4">Email</th>
@@ -50,22 +50,22 @@ export default function AdminCustomers() {
                 <th className="p-4">Inscrit le</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-neutral-800">
               {data.customers.map((c) => (
-                <tr key={c.id} className="hover:bg-gray-50 transition-colors">
-                  <td className="p-4 font-semibold">{c.name}</td>
-                  <td className="p-4 text-gray-600">{c.email}</td>
-                  <td className="p-4 text-gray-600">{c.phone || '-'}</td>
-                  <td className="p-4 font-bold">{c.orderCount}</td>
-                  <td className="p-4 font-bold text-black">{c.totalSpent.toFixed(2)} TND</td>
-                  <td className="p-4 text-xs text-gray-500">{new Date(c.createdAt).toLocaleDateString('fr-TN')}</td>
+                <tr key={c.id} className="hover:bg-neutral-900/50 transition-colors">
+                  <td className="p-4 font-semibold text-white">{c.name}</td>
+                  <td className="p-4 text-neutral-300">{c.email}</td>
+                  <td className="p-4 text-neutral-300">{c.phone || '-'}</td>
+                  <td className="p-4 font-bold text-white">{c.orderCount}</td>
+                  <td className="p-4 font-bold text-white">{c.totalSpent.toFixed(2)} TND</td>
+                  <td className="p-4 text-xs text-neutral-400">{new Date(c.createdAt).toLocaleDateString('fr-TN')}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       ) : (
-        <div className="text-center py-12 border border-gray-200 bg-white text-gray-500">
+        <div className="text-center py-12 dark-card text-neutral-400">
           {t('admin.noCustomers')}
         </div>
       )}

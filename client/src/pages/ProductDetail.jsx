@@ -7,6 +7,7 @@ import { useCart } from '../context/CartContext';
 import ProductCard from '../components/product/ProductCard';
 import Badge from '../components/ui/Badge';
 import Skeleton from '../components/ui/Skeleton';
+import logoMark from '../assets/logo-mark.png';
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -39,7 +40,13 @@ export default function ProductDetail() {
   }
 
   const { product, related } = data || {};
-  if (!product) return <div className="container-custom section-padding text-center"><p>{t('shop.noProducts')}</p></div>;
+  if (!product) {
+    return (
+      <div className="container-custom section-padding text-center text-neutral-400">
+        <p>{t('shop.noProducts')}</p>
+      </div>
+    );
+  }
 
   const colors = [...new Set(product.variants.map(v => v.color).filter(Boolean))];
   const hasStock = product.variants.some(v => v.isAvailable && v.stock > 0);
@@ -60,38 +67,44 @@ export default function ProductDetail() {
   return (
     <div className="container-custom section-padding">
       {/* Breadcrumb */}
-      <nav className="flex items-center text-sm text-gray-500 mb-8 space-x-2">
-        <Link to="/" className="hover:text-black">Accueil</Link>
+      <nav className="flex items-center text-sm text-neutral-500 mb-8 space-x-2">
+        <Link to="/" className="hover:text-white">Accueil</Link>
         <span>/</span>
-        <Link to="/boutique" className="hover:text-black">Boutique</Link>
+        <Link to="/boutique" className="hover:text-white">Boutique</Link>
         <span>/</span>
-        <Link to={`/boutique?category=${product.category?.slug}`} className="hover:text-black">{product.category?.name}</Link>
+        <Link to={`/boutique?category=${product.category?.slug}`} className="hover:text-white">{product.category?.name}</Link>
         <span>/</span>
-        <span className="text-black">{product.name}</span>
+        <span className="text-white">{product.name}</span>
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         {/* Gallery */}
         <div>
-          <div className="aspect-square bg-gray-100 mb-4 overflow-hidden">
+          <div className="aspect-square bg-[#0e0e0e] border border-neutral-800 mb-4 overflow-hidden flex items-center justify-center">
             {product.images?.[activeImage]?.url && product.images[activeImage].url !== '/placeholder-product.jpg' ? (
               <img src={product.images[activeImage].url} alt={product.name} className="w-full h-full object-cover" />
             ) : (
-              /* PLACEHOLDER: Remplacez par la photo du produit */
-              <div className="w-full h-full flex items-center justify-center text-gray-300">
-                <svg className="w-24 h-24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
+              <div className="w-full h-full flex flex-col items-center justify-center text-neutral-500">
+                <img src={logoMark} alt="LOCO Arts" className="w-28 h-28 object-contain opacity-30 mb-3" />
+                <span className="text-xs uppercase tracking-[0.25em] font-heading">LOCO ARTS STUDIO</span>
               </div>
             )}
           </div>
           {product.images?.length > 1 && (
             <div className="grid grid-cols-4 gap-2">
               {product.images.map((img, i) => (
-                <button key={img.id} onClick={() => setActiveImage(i)} className={`aspect-square bg-gray-100 border-2 ${i === activeImage ? 'border-black' : 'border-transparent'}`}>
+                <button
+                  key={img.id}
+                  onClick={() => setActiveImage(i)}
+                  className={`aspect-square bg-[#0e0e0e] border-2 ${i === activeImage ? 'border-white' : 'border-neutral-800'}`}
+                >
                   {img.url !== '/placeholder-product.jpg' ? (
                     <img src={img.url} alt="" className="w-full h-full object-cover" />
-                  ) : <div className="w-full h-full bg-gray-100" />}
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <img src={logoMark} alt="" className="w-8 h-8 opacity-30" />
+                    </div>
+                  )}
                 </button>
               ))}
             </div>
@@ -100,29 +113,36 @@ export default function ProductDetail() {
 
         {/* Info */}
         <div>
-          <p className="text-sm text-gray-500 uppercase tracking-wide mb-2">{product.category?.name}</p>
-          <h1 className="font-heading font-black text-3xl md:text-4xl mb-4">{product.name}</h1>
+          <p className="text-xs text-neutral-400 uppercase tracking-[0.2em] mb-2">{product.category?.name}</p>
+          <h1 className="font-heading font-black text-3xl md:text-4xl mb-4 text-white">{product.name}</h1>
 
           <div className="flex items-center gap-3 mb-6">
-            <span className="font-heading font-black text-2xl">{product.price} {t('product.currency')}</span>
+            <span className="font-heading font-black text-2xl text-white">{product.price} {t('product.currency')}</span>
             {hasDiscount && (
-              <span className="text-gray-400 line-through text-lg">{product.oldPrice} {t('product.currency')}</span>
+              <span className="text-neutral-500 line-through text-lg">{product.oldPrice} {t('product.currency')}</span>
             )}
             {!hasStock && <Badge variant="danger">{t('product.soldOut')}</Badge>}
           </div>
 
           {product.description && (
-            <p className="text-gray-600 leading-relaxed mb-8">{product.description}</p>
+            <p className="text-neutral-300 leading-relaxed mb-8">{product.description}</p>
           )}
 
           {/* Colors */}
           {colors.length > 1 && (
             <div className="mb-6">
-              <label className="font-heading font-semibold text-sm uppercase tracking-wide mb-3 block">Couleur</label>
+              <label className="font-heading font-semibold text-sm uppercase tracking-wide mb-3 block text-neutral-300">Couleur</label>
               <div className="flex gap-2">
                 {colors.map(c => (
-                  <button key={c} onClick={() => setSelectedColor(c)}
-                    className={`px-4 py-2 border text-sm ${selectedColor === c ? 'border-black bg-black text-white' : 'border-gray-200 hover:border-black'} transition-colors`}>
+                  <button
+                    key={c}
+                    onClick={() => setSelectedColor(c)}
+                    className={`px-4 py-2 border text-sm ${
+                      selectedColor === c
+                        ? 'border-white bg-white text-black font-bold'
+                        : 'border-neutral-800 text-neutral-300 hover:border-white'
+                    } transition-colors`}
+                  >
                     {c}
                   </button>
                 ))}
@@ -132,7 +152,7 @@ export default function ProductDetail() {
 
           {/* Sizes */}
           <div className="mb-6">
-            <label className="font-heading font-semibold text-sm uppercase tracking-wide mb-3 block">{t('product.selectSize')}</label>
+            <label className="font-heading font-semibold text-sm uppercase tracking-wide mb-3 block text-neutral-300">{t('product.selectSize')}</label>
             <div className="grid grid-cols-5 sm:grid-cols-7 gap-2">
               {product.variants.filter((v, i, arr) => arr.findIndex(x => x.size === v.size) === i).map(v => {
                 const variant = product.variants.find(x => x.size === v.size && (!selectedColor || x.color === selectedColor));
@@ -143,9 +163,11 @@ export default function ProductDetail() {
                     disabled={!inStock}
                     onClick={() => setSelectedSize(v.size)}
                     className={`py-3 border text-sm font-heading font-semibold transition-all ${
-                      !inStock ? 'border-gray-100 text-gray-300 line-through cursor-not-allowed' :
-                      selectedSize === v.size ? 'border-black bg-black text-white' :
-                      'border-gray-200 hover:border-black'
+                      !inStock
+                        ? 'border-neutral-900 text-neutral-700 line-through cursor-not-allowed'
+                        : selectedSize === v.size
+                        ? 'border-white bg-white text-black font-bold'
+                        : 'border-neutral-800 text-neutral-200 hover:border-white'
                     }`}
                   >
                     {v.size}
@@ -157,11 +179,11 @@ export default function ProductDetail() {
 
           {/* Quantity */}
           <div className="mb-8">
-            <label className="font-heading font-semibold text-sm uppercase tracking-wide mb-3 block">{t('product.quantity')}</label>
-            <div className="flex items-center border border-gray-200 w-fit">
-              <button onClick={() => setQuantity(q => Math.max(1, q - 1))} className="px-4 py-3 hover:bg-gray-50 text-lg">−</button>
-              <span className="px-6 py-3 font-heading font-semibold border-x border-gray-200">{quantity}</span>
-              <button onClick={() => setQuantity(q => Math.min(10, q + 1))} className="px-4 py-3 hover:bg-gray-50 text-lg">+</button>
+            <label className="font-heading font-semibold text-sm uppercase tracking-wide mb-3 block text-neutral-300">{t('product.quantity')}</label>
+            <div className="flex items-center border border-neutral-800 bg-[#0d0d0d] w-fit">
+              <button onClick={() => setQuantity(q => Math.max(1, q - 1))} className="px-4 py-3 hover:bg-neutral-800 text-lg text-white">−</button>
+              <span className="px-6 py-3 font-heading font-semibold border-x border-neutral-800 text-white">{quantity}</span>
+              <button onClick={() => setQuantity(q => Math.min(10, q + 1))} className="px-4 py-3 hover:bg-neutral-800 text-lg text-white">+</button>
             </div>
           </div>
 
@@ -170,21 +192,21 @@ export default function ProductDetail() {
             onClick={handleAddToCart}
             disabled={!hasStock || !selectedSize}
             className={`w-full py-4 font-heading font-bold text-sm uppercase tracking-widest transition-all ${
-              hasStock && selectedSize ? 'btn-primary' : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+              hasStock && selectedSize ? 'btn-primary' : 'bg-neutral-900 text-neutral-600 border border-neutral-800 cursor-not-allowed'
             }`}
           >
             {!hasStock ? t('product.soldOut') : !selectedSize ? t('product.selectSize') : t('product.addToCart')}
           </button>
 
-          {/* Confection sur mesure - pas de stock */}
-          <div className="mt-6 p-4 border border-black bg-gray-50 flex items-start gap-3 text-xs leading-relaxed text-gray-800">
-            <span className="text-xl">⏱️</span>
+          {/* Delivery 48h & 8 DT Info */}
+          <div className="mt-6 p-4 border border-neutral-800 bg-[#0d0d0d] flex items-start gap-3 text-xs leading-relaxed text-neutral-300">
+            <span className="text-xl">🚚</span>
             <div>
-              <span className="font-heading font-bold uppercase block text-black mb-1 tracking-wide">
-                Confection sur commande · Livraison sous 7 jours maximum
+              <span className="font-heading font-bold uppercase block text-white mb-1 tracking-wide">
+                Livraison express sous 48 heures · 8 DT
               </span>
-              <p className="text-gray-600">
-                Ce produit se livre sous <strong>7 jours au maximum</strong> car chaque commande est personnalisée et travaillée directement après validation par nos artisans (il ne s'agit pas d'un stock préfabriqué).
+              <p className="text-neutral-400">
+                Livraison partout en Tunisie pendant <strong className="text-white">48 heures</strong> pour un tarif unique de <strong className="text-white">8 DT</strong>. Paiement à la réception.
               </p>
             </div>
           </div>
@@ -194,7 +216,7 @@ export default function ProductDetail() {
       {/* Related products */}
       {related?.length > 0 && (
         <section className="mt-20">
-          <h2 className="font-heading font-black text-2xl mb-8">{t('product.relatedProducts')}</h2>
+          <h2 className="font-heading font-black text-2xl mb-8 text-white">{t('product.relatedProducts')}</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {related.map(p => <ProductCard key={p.id} product={p} />)}
           </div>

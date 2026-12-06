@@ -204,16 +204,24 @@ router.put('/:id', uploadProducts, async (req, res, next) => {
   }
 });
 
-// Delete product
+// Delete product (permanently delete any product from the site)
 router.delete('/:id', async (req, res, next) => {
   try {
-    const hasOrders = await prisma.orderItem.count({ where: { productId: req.params.id } });
-    if (hasOrders > 0) {
-      await prisma.product.update({ where: { id: req.params.id }, data: { isActive: false } });
-      return res.json({ message: 'Produit masqué (des commandes y font référence)' });
+    const product = await prisma.product.findUnique({ where: { id: req.params.id } });
+    if (!product) {
+      return res.status(404).json({ error: 'Produit non trouvé' });
     }
-    await prisma.product.delete({ where: { id: req.params.id } });
-    res.json({ message: 'Produit supprimé' });
+
+    await prisma.$transaction(async (tx) => {
+      // Preserve historical order item snapshots while detaching FK links
+      await tx.orderItem.updateMany({
+        where: { productId: req.params.id },
+        data: { productId: null, variantId: null },
+      });
+      await tx.product.delete({ where: { id: req.params.id } });
+    });
+
+    res.json({ message: 'Produit supprimé définitivement du site' });
   } catch (err) {
     next(err);
   }

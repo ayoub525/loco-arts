@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import toast from 'react-hot-toast';
+import logoMark from '../../assets/logo-mark.png';
 
 export default function Register() {
   const { t } = useTranslation();
@@ -36,70 +37,67 @@ export default function Register() {
 
   return (
     <div className="container-custom section-padding max-w-md mx-auto">
-      <h1 className="font-heading font-black text-3xl md:text-4xl mb-6 text-center">{t('auth.register')}</h1>
-      <form onSubmit={handleSubmit} className="border border-gray-200 p-6 md:p-8 space-y-4 bg-white">
+      <img src={logoMark} alt="LOCO Arts" className="w-12 h-12 object-contain mx-auto mb-4 opacity-80" />
+      <h1 className="font-heading font-black text-3xl md:text-4xl mb-6 text-center text-white">{t('auth.register')}</h1>
+      <form onSubmit={handleSubmit} className="dark-card p-6 md:p-8 space-y-4">
         <div>
-          <label className="block text-sm font-semibold mb-1">{t('auth.name')}</label>
+          <label className="block text-sm font-semibold mb-1 text-neutral-300">{t('auth.name')}</label>
           <input
             type="text"
             required
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className="w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-black"
+            className="w-full dark-input px-4 py-3 text-sm"
           />
         </div>
         <div>
-          <label className="block text-sm font-semibold mb-1">{t('auth.email')}</label>
+          <label className="block text-sm font-semibold mb-1 text-neutral-300">{t('auth.email')}</label>
           <input
             type="email"
             required
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className="w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-black"
+            className="w-full dark-input px-4 py-3 text-sm"
           />
         </div>
         <div>
-          <label className="block text-sm font-semibold mb-1">{t('auth.phone')}</label>
+          <label className="block text-sm font-semibold mb-1 text-neutral-300">{t('auth.phone')}</label>
           <input
             type="text"
             placeholder="+216 XX XXX XXX"
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            className="w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-black"
+            className="w-full dark-input px-4 py-3 text-sm"
           />
         </div>
         <div>
-          <label className="block text-sm font-semibold mb-1">{t('auth.password')}</label>
+          <label className="block text-sm font-semibold mb-1 text-neutral-300">{t('auth.password')}</label>
           <input
             type="password"
             required
-            minLength={6}
+            minLength={8}
             value={form.password}
             onChange={(e) => setForm({ ...form, password: e.target.value })}
-            className="w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-black"
+            className="w-full dark-input px-4 py-3 text-sm"
           />
         </div>
         <div>
-          <label className="block text-sm font-semibold mb-1">{t('auth.confirmPassword')}</label>
+          <label className="block text-sm font-semibold mb-1 text-neutral-300">{t('auth.confirmPassword')}</label>
           <input
             type="password"
             required
-            minLength={6}
+            minLength={8}
             value={form.confirmPassword}
             onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
-            className="w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:border-black"
+            className="w-full dark-input px-4 py-3 text-sm"
           />
         </div>
-        <button
-          type="submit"
-          disabled={loading}
-          className="btn-primary w-full py-3 mt-4"
-        >
+        <button type="submit" disabled={loading} className="btn-primary w-full py-3 mt-4">
           {loading ? t('common.loading') : t('auth.registerBtn')}
         </button>
-        <p className="text-center text-sm text-gray-600 pt-4">
+        <p className="text-center text-sm text-neutral-400 pt-4">
           {t('auth.hasAccount')}{' '}
-          <Link to="/connexion" className="font-bold underline text-black">
+          <Link to="/connexion" className="font-bold underline text-white">
             {t('auth.login')}
           </Link>
         </p>

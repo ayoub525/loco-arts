@@ -2,7 +2,7 @@ import clsx from 'clsx';
 
 export default function Skeleton({ className, ...props }) {
   return (
-    <div className={clsx('animate-pulse bg-gray-200', className)} {...props} />
+    <div className={clsx('animate-pulse bg-neutral-800', className)} {...props} />
   );
 }
 

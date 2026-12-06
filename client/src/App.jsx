@@ -48,7 +48,7 @@ function ProtectedRoute({ children, role }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center font-heading text-lg">
+      <div className="min-h-screen flex items-center justify-center bg-[#050505] text-white font-heading text-lg">
         Chargement...
       </div>
     );

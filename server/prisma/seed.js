@@ -173,7 +173,7 @@ async function main() {
     { key: 'shopName', value: 'LOCO Arts' },
     { key: 'tagline', value: 'CR.EATIVE STUDIO' },
     { key: 'deliveryFee', value: '8' },
-    { key: 'freeShippingThreshold', value: '200' },
+    { key: 'freeShippingThreshold', value: '0' },
     { key: 'heroTitle', value: 'Fait à la main · Fait en Tunisie' },
     { key: 'heroSubtitle', value: 'Chaussures artisanales uniques, créées avec passion dans notre atelier à Tunis.' },
     { key: 'phone', value: '+216 12 345 678' },

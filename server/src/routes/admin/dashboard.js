@@ -46,20 +46,25 @@ router.get('/', async (req, res, next) => {
     // Best sellers (top 5 by quantity sold)
     const bestSellers = await prisma.orderItem.groupBy({
       by: ['productId'],
+      where: { productId: { not: null } },
       _sum: { quantity: true },
       orderBy: { _sum: { quantity: 'desc' } },
       take: 5,
     });
 
-    const bestSellerProducts = await Promise.all(
-      bestSellers.map(async (bs) => {
-        const product = await prisma.product.findUnique({
-          where: { id: bs.productId },
-          select: { name: true, slug: true, price: true },
-        });
-        return { ...product, totalSold: bs._sum.quantity };
-      })
-    );
+    const bestSellerProducts = (
+      await Promise.all(
+        bestSellers.map(async (bs) => {
+          if (!bs.productId) return null;
+          const product = await prisma.product.findUnique({
+            where: { id: bs.productId },
+            select: { name: true, slug: true, price: true },
+          });
+          if (!product) return null;
+          return { ...product, totalSold: bs._sum.quantity };
+        })
+      )
+    ).filter(Boolean);
 
     // Sales chart last 7 days
     const salesChart = [];
@@ -95,6 +100,17 @@ router.get('/', async (req, res, next) => {
       where: { isActive: true },
     });
 
+    // Recent orders for dashboard quick view
+    const recentOrders = await prisma.order.findMany({
+      take: 6,
+      orderBy: { createdAt: 'desc' },
+      include: {
+        user: { select: { name: true, phone: true } },
+        address: { select: { governorate: true, city: true, phone: true } },
+        items: { select: { name: true, size: true, quantity: true } },
+      },
+    });
+
     res.json({
       todayOrders,
       totalSales,
@@ -105,6 +121,7 @@ router.get('/', async (req, res, next) => {
       salesChart,
       totalCustomers,
       totalProducts,
+      recentOrders,
     });
   } catch (err) {
     next(err);

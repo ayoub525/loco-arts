@@ -12,11 +12,10 @@ router.post('/', optionalAuth, validate(orderSchema), async (req, res, next) => 
   try {
     const { fullName, phone, email, governorate, city, address, notes, paymentMethod, items } = req.body;
 
-    // Get delivery fee from settings
+    // Get flat delivery fee from settings (default 8 TND)
     const deliverySetting = await prisma.setting.findUnique({ where: { key: 'deliveryFee' } });
-    const freeThresholdSetting = await prisma.setting.findUnique({ where: { key: 'freeShippingThreshold' } });
-    const baseFee = deliverySetting ? parseFloat(deliverySetting.value) : 8;
-    const freeThreshold = freeThresholdSetting ? parseFloat(freeThresholdSetting.value) : 200;
+    const parsedFee = deliverySetting ? parseFloat(deliverySetting.value) : 8;
+    const baseFee = Number.isFinite(parsedFee) ? parsedFee : 8;
 
     const result = await prisma.$transaction(async (tx) => {
       // Validate variants and calculate subtotal
@@ -51,7 +50,7 @@ router.post('/', optionalAuth, validate(orderSchema), async (req, res, next) => 
         });
       }
 
-      const deliveryFee = subtotal >= freeThreshold ? 0 : baseFee;
+      const deliveryFee = baseFee;
       const total = subtotal + deliveryFee;
 
       // Create address

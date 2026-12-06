@@ -38,8 +38,8 @@ export default function AdminMessages() {
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="font-heading font-black text-3xl">{t('admin.messages')}</h1>
-        <p className="text-gray-500 text-sm">Messages reçus depuis le formulaire de contact</p>
+        <h1 className="font-heading font-black text-3xl text-white">{t('admin.messages')}</h1>
+        <p className="text-neutral-400 text-sm">Messages reçus depuis le formulaire de contact</p>
       </div>
 
       {isLoading ? (
@@ -52,46 +52,46 @@ export default function AdminMessages() {
           {messages.map((m) => (
             <div
               key={m.id}
-              className={`border p-6 bg-white transition-colors ${
-                !m.isRead ? 'border-black shadow-sm' : 'border-gray-200'
+              className={`border p-6 bg-[#0d0d0d] transition-colors ${
+                !m.isRead ? 'border-white' : 'border-neutral-800'
               }`}
             >
               <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
                 <div className="flex items-center gap-3">
-                  <span className="font-heading font-bold text-base">{m.name}</span>
+                  <span className="font-heading font-bold text-base text-white">{m.name}</span>
                   {!m.isRead && (
-                    <span className="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 uppercase">
+                    <span className="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 uppercase">
                       Nouveau
                     </span>
                   )}
                 </div>
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-neutral-400">
                   {new Date(m.createdAt).toLocaleString('fr-TN')}
                 </span>
               </div>
 
-              <div className="text-xs text-gray-500 mb-4 space-x-4">
-                {m.email && <span>✉️ <a href={`mailto:${m.email}`} className="underline">{m.email}</a></span>}
-                {m.phone && <span>📞 <a href={`tel:${m.phone}`} className="underline">{m.phone}</a></span>}
-                {m.subject && <span className="font-semibold text-black">Sujet: {m.subject}</span>}
+              <div className="text-xs text-neutral-400 mb-4 space-x-4">
+                {m.email && <span>✉️ <a href={`mailto:${m.email}`} className="underline text-neutral-200">{m.email}</a></span>}
+                {m.phone && <span>📞 <a href={`tel:${m.phone}`} className="underline text-neutral-200">{m.phone}</a></span>}
+                {m.subject && <span className="font-semibold text-white">Sujet: {m.subject}</span>}
               </div>
 
-              <p className="text-sm text-gray-800 leading-relaxed bg-gray-50 p-4 mb-4 whitespace-pre-wrap">
+              <p className="text-sm text-neutral-300 leading-relaxed bg-black border border-neutral-800 p-4 mb-4 whitespace-pre-wrap">
                 {m.body}
               </p>
 
-              <div className="flex justify-end gap-3 text-xs font-heading font-bold">
+              <div className="flex justify-end gap-4 text-xs font-heading font-bold">
                 {!m.isRead && (
                   <button
                     onClick={() => markReadMutation.mutate(m.id)}
-                    className="underline hover:text-gray-600"
+                    className="underline text-neutral-300 hover:text-white"
                   >
                     ✓ {t('admin.markRead')}
                   </button>
                 )}
                 <button
                   onClick={() => handleDelete(m.id)}
-                  className="text-red-600 hover:text-red-800"
+                  className="text-red-400 hover:text-red-300"
                 >
                   {t('admin.delete')}
                 </button>
@@ -100,7 +100,7 @@ export default function AdminMessages() {
           ))}
         </div>
       ) : (
-        <div className="text-center py-12 border border-gray-200 bg-white text-gray-500">
+        <div className="text-center py-12 dark-card text-neutral-400">
           {t('admin.noMessages')}
         </div>
       )}

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Badge from '../ui/Badge';
+import logoMark from '../../assets/logo-mark.png';
 
 export default function ProductCard({ product }) {
   const { t } = useTranslation();
@@ -11,7 +12,7 @@ export default function ProductCard({ product }) {
   return (
     <Link to={`/produit/${product.slug}`} className="group block animate-slide-up">
       {/* Image */}
-      <div className="relative aspect-[3/4] bg-gray-100 overflow-hidden mb-3">
+      <div className="relative aspect-[3/4] bg-[#0f0f0f] border border-neutral-800/80 group-hover:border-white/50 overflow-hidden mb-3 transition-colors duration-300">
         {image && image !== '/placeholder-product.jpg' ? (
           <img
             src={image}
@@ -20,13 +21,24 @@ export default function ProductCard({ product }) {
             loading="lazy"
           />
         ) : (
-          /* PLACEHOLDER: Remplacez par l'image du produit */
-          <div className="w-full h-full flex items-center justify-center text-gray-300">
-            <svg className="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
+          <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#111] to-[#070707] p-6">
+            <img
+              src={logoMark}
+              alt="LOCO Arts"
+              className="w-20 h-20 object-contain opacity-30 group-hover:opacity-60 group-hover:scale-110 transition-all duration-500"
+            />
+            <span className="mt-3 text-[10px] font-heading uppercase tracking-[0.25em] text-neutral-500">
+              LOCO ARTS
+            </span>
           </div>
         )}
+
+        {/* Corner monogram watermark on photo hover */}
+        <img
+          src={logoMark}
+          alt=""
+          className="w-6 h-6 object-contain absolute bottom-2 right-2 opacity-20 group-hover:opacity-60 transition-opacity pointer-events-none"
+        />
 
         {/* Badges */}
         <div className="absolute top-2 left-2 flex flex-col gap-1">
@@ -38,12 +50,14 @@ export default function ProductCard({ product }) {
 
       {/* Info */}
       <div>
-        <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">{product.category?.name}</p>
-        <h3 className="font-heading font-semibold text-sm mb-1 group-hover:text-gray-600 transition-colors">{product.name}</h3>
+        <p className="text-[11px] text-neutral-500 uppercase tracking-widest mb-1">{product.category?.name}</p>
+        <h3 className="font-heading font-semibold text-sm text-white mb-1 group-hover:text-neutral-300 transition-colors">
+          {product.name}
+        </h3>
         <div className="flex items-center gap-2">
-          <span className="font-heading font-bold">{product.price} {t('product.currency')}</span>
+          <span className="font-heading font-bold text-white">{product.price} {t('product.currency')}</span>
           {hasDiscount && (
-            <span className="text-gray-400 line-through text-sm">{product.oldPrice} {t('product.currency')}</span>
+            <span className="text-neutral-500 line-through text-sm">{product.oldPrice} {t('product.currency')}</span>
           )}
         </div>
       </div>

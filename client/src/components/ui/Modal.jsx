@@ -1,6 +1,6 @@
-import { useEffect, useCallback } from 'react'
-import { createPortal } from 'react-dom'
-import clsx from 'clsx'
+import { useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
+import clsx from 'clsx';
 
 export default function Modal({
   isOpen,
@@ -11,21 +11,21 @@ export default function Modal({
   className = '',
 }) {
   const handleKeyDown = useCallback((e) => {
-    if (e.key === 'Escape') onClose()
-  }, [onClose])
+    if (e.key === 'Escape') onClose();
+  }, [onClose]);
 
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden'
-      window.addEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
     }
     return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [isOpen, handleKeyDown])
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, handleKeyDown]);
 
-  if (!isOpen) return null
+  if (!isOpen) return null;
 
   const sizes = {
     sm: 'max-w-md',
@@ -33,7 +33,7 @@ export default function Modal({
     lg: 'max-w-2xl',
     xl: 'max-w-4xl',
     full: 'max-w-full mx-4',
-  }
+  };
 
   return createPortal(
     <div
@@ -41,12 +41,12 @@ export default function Modal({
       onClick={onClose}
     >
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/60 animate-fade-in" />
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm animate-fade-in" />
 
       {/* Modal */}
       <div
         className={clsx(
-          'relative w-full bg-white animate-slide-up z-10',
+          'relative w-full bg-[#0f0f0f] border border-neutral-800 text-white animate-slide-up z-10 shadow-2xl',
           sizes[size],
           className
         )}
@@ -54,11 +54,11 @@ export default function Modal({
       >
         {/* Header */}
         {title && (
-          <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-            <h3 className="font-heading font-bold text-lg">{title}</h3>
+          <div className="flex items-center justify-between border-b border-neutral-800 px-6 py-4">
+            <h3 className="font-heading font-bold text-lg text-white">{title}</h3>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-black transition-colors p-1"
+              className="text-neutral-400 hover:text-white transition-colors p-1"
               aria-label="Fermer"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -73,7 +73,7 @@ export default function Modal({
           {!title && (
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 text-gray-400 hover:text-black transition-colors p-1"
+              className="absolute top-4 right-4 text-neutral-400 hover:text-white transition-colors p-1"
               aria-label="Fermer"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -86,30 +86,48 @@ export default function Modal({
       </div>
     </div>,
     document.body
-  )
+  );
 }
 
-export function ConfirmModal({ isOpen, onClose, onConfirm, title, message, confirmText = 'Confirmer', cancelText = 'Annuler', isLoading = false }) {
+export function ConfirmModal({
+  isOpen,
+  onClose,
+  onConfirm,
+  title,
+  message,
+  confirmText = 'Confirmer',
+  cancelText = 'Annuler',
+  isLoading = false,
+  danger = true,
+}) {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} size="sm">
       <div className="p-6">
-        <p className="text-sm text-gray-600 mb-6">{message}</p>
+        <p className="text-sm text-neutral-300 mb-6 leading-relaxed">{message}</p>
         <div className="flex gap-3 justify-end">
           <button
+            type="button"
             onClick={onClose}
-            className="px-4 py-2 text-sm border border-gray-200 hover:border-black transition-colors"
+            disabled={isLoading}
+            className="px-4 py-2 text-xs font-heading font-bold uppercase border border-neutral-700 text-neutral-300 hover:border-white hover:text-white transition-colors"
           >
             {cancelText}
           </button>
           <button
+            type="button"
             onClick={onConfirm}
             disabled={isLoading}
-            className="px-4 py-2 text-sm bg-black text-white hover:bg-gray-800 transition-colors disabled:bg-gray-400"
+            className={clsx(
+              'px-4 py-2 text-xs font-heading font-bold uppercase transition-colors disabled:opacity-50',
+              danger
+                ? 'bg-red-600 text-white hover:bg-red-500'
+                : 'bg-white text-black hover:bg-neutral-200'
+            )}
           >
-            {isLoading ? 'Chargement...' : confirmText}
+            {isLoading ? 'Traitement...' : confirmText}
           </button>
         </div>
       </div>
     </Modal>
-  )
+  );
 }
