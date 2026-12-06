@@ -4,7 +4,51 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import api from '../../lib/axios';
 import { ConfirmModal } from '../../components/ui/Modal';
+import SmartImage from '../../components/ui/SmartImage';
 import toast from 'react-hot-toast';
+
+async function compressImageIfNeeded(file) {
+  if (!file || !file.type.startsWith('image/') || file.size <= 1.2 * 1024 * 1024) {
+    return file;
+  }
+  return new Promise((resolve) => {
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      const maxDim = 1400;
+      let { width, height } = img;
+      if (width > maxDim || height > maxDim) {
+        if (width > height) {
+          height = Math.round((height * maxDim) / width);
+          width = maxDim;
+        } else {
+          width = Math.round((width * maxDim) / height);
+          height = maxDim;
+        }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, width, height);
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) return resolve(file);
+          const baseName = file.name.replace(/\.[^.]+$/, '');
+          resolve(new File([blob], `${baseName}.jpg`, { type: 'image/jpeg' }));
+        },
+        'image/jpeg',
+        0.85
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(file);
+    };
+    img.src = objectUrl;
+  });
+}
 
 const DEFAULT_SIZES = ['36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46'];
 
@@ -133,7 +177,8 @@ export default function AdminProductForm() {
       formData.append('variants', JSON.stringify(variants));
 
       for (const file of selectedFiles) {
-        formData.append('images', file);
+        const optimized = await compressImageIfNeeded(file);
+        formData.append('images', optimized);
       }
 
       if (isEdit) {
@@ -305,12 +350,18 @@ export default function AdminProductForm() {
               <p className="text-xs text-neutral-400 mb-2">Photos actuelles :</p>
               <div className="flex flex-wrap gap-4">
                 {existingImages.map((img) => (
-                  <div key={img.id} className="relative w-20 h-24 border border-neutral-800 overflow-hidden group">
-                    <img src={img.url} alt="" className="w-full h-full object-cover" />
+                  <div key={img.id} className="relative w-24 h-28 border border-neutral-800 overflow-hidden group bg-black">
+                    <SmartImage
+                      src={img.url}
+                      alt=""
+                      className="w-full h-full object-cover"
+                      logoClassName="w-8 h-8"
+                      fallbackLabel="Expirée"
+                    />
                     <button
                       type="button"
                       onClick={() => handleDeleteImage(img.id)}
-                      className="absolute top-1 right-1 bg-black/80 text-white w-5 h-5 flex items-center justify-center text-xs hover:bg-red-600"
+                      className="absolute top-1 right-1 bg-black/80 text-white w-5 h-5 flex items-center justify-center text-xs hover:bg-red-600 z-10"
                       title="Supprimer"
                     >
                       ×
@@ -329,11 +380,22 @@ export default function AdminProductForm() {
               onChange={(e) => setSelectedFiles(Array.from(e.target.files || []))}
               className="text-sm text-neutral-400 file:mr-4 file:py-2 file:px-4 file:border-0 file:text-xs file:font-bold file:bg-white file:text-black hover:file:bg-neutral-200 cursor-pointer"
             />
-            <p className="text-xs text-neutral-500 mt-2">Format : JPG, PNG ou WebP. Max 5 Mo par photo.</p>
+            <p className="text-xs text-neutral-500 mt-2">
+              Format : JPG, PNG ou WebP (max 10 Mo) · Stockage permanent en base de données.
+            </p>
             {selectedFiles.length > 0 && (
-              <p className="text-xs font-bold text-emerald-400 mt-2">
-                {selectedFiles.length} nouvelle(s) photo(s) prête(s) à être envoyée(s).
-              </p>
+              <div className="mt-4">
+                <p className="text-xs font-bold text-emerald-400 mb-2">
+                  {selectedFiles.length} nouvelle(s) photo(s) prête(s) à être envoyée(s) :
+                </p>
+                <div className="flex flex-wrap justify-center gap-3">
+                  {selectedFiles.map((f, i) => (
+                    <div key={i} className="w-16 h-20 border border-neutral-700 overflow-hidden bg-neutral-900">
+                      <img src={URL.createObjectURL(f)} alt={f.name} className="w-full h-full object-cover" />
+                    </div>
+                  ))}
+                </div>
+              </div>
             )}
           </div>
         </div>

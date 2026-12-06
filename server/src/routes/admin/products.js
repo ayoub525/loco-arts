@@ -4,6 +4,37 @@ import { uploadProducts } from '../../middleware/upload.js';
 
 const router = Router();
 
+async function persistUploadedImages(files, startOrder = 0) {
+  if (!files || files.length === 0) return [];
+  const created = [];
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    const asset = await prisma.imageAsset.create({
+      data: {
+        mimeType: f.mimetype || 'image/jpeg',
+        data: f.buffer,
+      },
+      select: { id: true },
+    });
+    created.push({
+      url: `/api/images/${asset.id}`,
+      sortOrder: startOrder + i,
+    });
+  }
+  return created;
+}
+
+async function cleanupOrphanedAssets(urls) {
+  const assetUrls = (urls || []).filter((u) => typeof u === 'string' && u.startsWith('/api/images/'));
+  for (const url of assetUrls) {
+    const stillUsed = await prisma.productImage.count({ where: { url } });
+    if (stillUsed === 0) {
+      const assetId = url.replace('/api/images/', '');
+      await prisma.imageAsset.deleteMany({ where: { id: assetId } });
+    }
+  }
+}
+
 // List all products (admin)
 router.get('/', async (req, res, next) => {
   try {
@@ -82,11 +113,8 @@ router.post('/', uploadProducts, async (req, res, next) => {
       try { parsedVariants = JSON.parse(variants); } catch { parsedVariants = []; }
     }
 
-    // Process images
-    const images = (req.files || []).map((f, i) => ({
-      url: `/uploads/products/${f.filename}`,
-      sortOrder: i,
-    }));
+    // Persist uploaded images in PostgreSQL
+    const images = await persistUploadedImages(req.files, 0);
 
     const product = await prisma.product.create({
       data: {
@@ -148,15 +176,17 @@ router.put('/:id', uploadProducts, async (req, res, next) => {
     if (isNew !== undefined) updateData.isNew = isNew === 'true' || isNew === true;
     if (isActive !== undefined) updateData.isActive = isActive === 'true' || isActive === true;
 
-    // Handle new uploaded images
+    // Handle new uploaded images (persisted in PostgreSQL)
     if (req.files && req.files.length > 0) {
       const existingImages = await prisma.productImage.count({ where: { productId: req.params.id } });
-      const newImages = req.files.map((f, i) => ({
-        productId: req.params.id,
-        url: `/uploads/products/${f.filename}`,
-        sortOrder: existingImages + i,
-      }));
-      await prisma.productImage.createMany({ data: newImages });
+      const persisted = await persistUploadedImages(req.files, existingImages);
+      await prisma.productImage.createMany({
+        data: persisted.map((img) => ({
+          productId: req.params.id,
+          url: img.url,
+          sortOrder: img.sortOrder,
+        })),
+      });
     }
 
     // Handle variants update
@@ -207,10 +237,15 @@ router.put('/:id', uploadProducts, async (req, res, next) => {
 // Delete product (permanently delete any product from the site)
 router.delete('/:id', async (req, res, next) => {
   try {
-    const product = await prisma.product.findUnique({ where: { id: req.params.id } });
+    const product = await prisma.product.findUnique({
+      where: { id: req.params.id },
+      include: { images: { select: { url: true } } },
+    });
     if (!product) {
       return res.status(404).json({ error: 'Produit non trouvé' });
     }
+
+    const imageUrls = product.images.map((img) => img.url);
 
     await prisma.$transaction(async (tx) => {
       // Preserve historical order item snapshots while detaching FK links
@@ -220,6 +255,8 @@ router.delete('/:id', async (req, res, next) => {
       });
       await tx.product.delete({ where: { id: req.params.id } });
     });
+
+    await cleanupOrphanedAssets(imageUrls);
 
     res.json({ message: 'Produit supprimé définitivement du site' });
   } catch (err) {
@@ -291,7 +328,11 @@ router.patch('/:id/toggle-status', async (req, res, next) => {
 // Delete image
 router.delete('/:id/images/:imageId', async (req, res, next) => {
   try {
-    await prisma.productImage.delete({ where: { id: req.params.imageId } });
+    const image = await prisma.productImage.findUnique({ where: { id: req.params.imageId } });
+    if (image) {
+      await prisma.productImage.delete({ where: { id: req.params.imageId } });
+      await cleanupOrphanedAssets([image.url]);
+    }
     res.json({ message: 'Image supprimée' });
   } catch (err) {
     next(err);
@@ -302,12 +343,16 @@ router.delete('/:id/images/:imageId', async (req, res, next) => {
 router.post('/:id/images', uploadProducts, async (req, res, next) => {
   try {
     const existingCount = await prisma.productImage.count({ where: { productId: req.params.id } });
-    const images = (req.files || []).map((f, i) => ({
-      productId: req.params.id,
-      url: `/uploads/products/${f.filename}`,
-      sortOrder: existingCount + i,
-    }));
-    await prisma.productImage.createMany({ data: images });
+    const persisted = await persistUploadedImages(req.files, existingCount);
+    if (persisted.length > 0) {
+      await prisma.productImage.createMany({
+        data: persisted.map((img) => ({
+          productId: req.params.id,
+          url: img.url,
+          sortOrder: img.sortOrder,
+        })),
+      });
+    }
     const allImages = await prisma.productImage.findMany({
       where: { productId: req.params.id },
       orderBy: { sortOrder: 'asc' },

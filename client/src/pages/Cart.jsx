@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { useCart } from '../context/CartContext';
 import api from '../lib/axios';
-import logoMark from '../assets/logo-mark.png';
+import SmartImage from '../components/ui/SmartImage';
 
 export default function Cart() {
   const { t } = useTranslation();
@@ -40,11 +40,12 @@ export default function Cart() {
           {items.map((item) => (
             <div key={item.variantId} className="flex gap-4 border-b border-neutral-800 pb-6">
               <div className="w-24 h-28 bg-[#0f0f0f] border border-neutral-800 flex-shrink-0 overflow-hidden flex items-center justify-center">
-                {item.image && item.image !== '/placeholder-product.jpg' ? (
-                  <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
-                ) : (
-                  <img src={logoMark} alt="LOCO Arts" className="w-10 h-10 object-contain opacity-30" />
-                )}
+                <SmartImage
+                  src={item.image}
+                  alt={item.name}
+                  className="w-full h-full object-cover"
+                  logoClassName="w-10 h-10"
+                />
               </div>
               <div className="flex-1">
                 <Link to={`/produit/${item.slug}`} className="font-heading font-semibold text-white hover:text-neutral-300">

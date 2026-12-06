@@ -5,8 +5,8 @@ import { Link } from 'react-router-dom';
 import api from '../../lib/axios';
 import Skeleton from '../../components/ui/Skeleton';
 import { ConfirmModal } from '../../components/ui/Modal';
+import SmartImage from '../../components/ui/SmartImage';
 import toast from 'react-hot-toast';
-import logoMark from '../../assets/logo-mark.png';
 
 const STATUSES = ['PENDING', 'CONFIRMED', 'PREPARING', 'SHIPPED', 'DELIVERED', 'CANCELLED', 'RETURNED'];
 const FINISHED_STATUSES = ['DELIVERED', 'CANCELLED', 'RETURNED'];
@@ -370,17 +370,14 @@ export default function AdminOrders() {
                               key={idx}
                               className="flex items-center gap-3 bg-black p-2.5 border border-neutral-800"
                             >
-                              {img && img !== '/placeholder-product.jpg' ? (
-                                <img
+                              <div className="w-12 h-12 bg-neutral-900 border border-neutral-800 overflow-hidden flex-shrink-0">
+                                <SmartImage
                                   src={img}
                                   alt={item.name}
-                                  className="w-12 h-12 object-cover border border-neutral-800 bg-neutral-900"
+                                  className="w-full h-full object-cover"
+                                  logoClassName="w-6 h-6"
                                 />
-                              ) : (
-                                <div className="w-12 h-12 bg-neutral-900 border border-neutral-800 flex items-center justify-center">
-                                  <img src={logoMark} alt="" className="w-6 h-6 opacity-40" />
-                                </div>
-                              )}
+                              </div>
                               <div className="flex-1 min-w-0">
                                 <div className="font-heading font-bold text-sm text-white truncate">
                                   {item.name}

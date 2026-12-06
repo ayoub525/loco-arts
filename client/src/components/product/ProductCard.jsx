@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Badge from '../ui/Badge';
+import SmartImage from '../ui/SmartImage';
 import logoMark from '../../assets/logo-mark.png';
 
 export default function ProductCard({ product }) {
@@ -13,27 +14,15 @@ export default function ProductCard({ product }) {
     <Link to={`/produit/${product.slug}`} className="group block animate-slide-up">
       {/* Image */}
       <div className="relative aspect-[3/4] bg-[#0f0f0f] border border-neutral-800/80 group-hover:border-white/50 overflow-hidden mb-3 transition-colors duration-300">
-        {image && image !== '/placeholder-product.jpg' ? (
-          <img
-            src={image}
-            alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            loading="lazy"
-          />
-        ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#111] to-[#070707] p-6">
-            <img
-              src={logoMark}
-              alt="LOCO Arts"
-              className="w-20 h-20 object-contain opacity-30 group-hover:opacity-60 group-hover:scale-110 transition-all duration-500"
-            />
-            <span className="mt-3 text-[10px] font-heading uppercase tracking-[0.25em] text-neutral-500">
-              LOCO ARTS
-            </span>
-          </div>
-        )}
+        <SmartImage
+          src={image}
+          alt={product.name}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          logoClassName="w-20 h-20 group-hover:opacity-60 group-hover:scale-110 transition-all duration-500"
+          fallbackLabel="LOCO ARTS"
+        />
 
-        {/* Corner monogram watermark on photo hover */}
+        {/* Corner monogram watermark */}
         <img
           src={logoMark}
           alt=""

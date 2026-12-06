@@ -1,33 +1,13 @@
 import multer from 'multer';
 import path from 'path';
-import { v4 as uuidv4 } from 'uuid';
-import fs from 'fs';
 
-const uploadDir = process.env.UPLOAD_DIR || 'uploads';
-
-// Ensure directories exist
-const dirs = [`${uploadDir}/products`, `${uploadDir}/misc`];
-dirs.forEach((dir) => {
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
-});
-
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    const dest = req.uploadPath || `${uploadDir}/products`;
-    cb(null, dest);
-  },
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase();
-    const name = uuidv4() + ext;
-    cb(null, name);
-  },
-});
+// Store uploaded files in memory so they are persisted directly into PostgreSQL
+// (Render free web services wipe local disk on restart/sleep/deploy).
+const storage = multer.memoryStorage();
 
 const fileFilter = (req, file, cb) => {
   const allowedExts = ['.jpg', '.jpeg', '.png', '.webp'];
-  const allowedMimes = ['image/jpeg', 'image/png', 'image/webp', 'image/pjpeg'];
+  const allowedMimes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/pjpeg'];
   const ext = path.extname(file.originalname).toLowerCase();
 
   if (allowedExts.includes(ext) && allowedMimes.includes(file.mimetype)) {
@@ -40,16 +20,15 @@ const fileFilter = (req, file, cb) => {
 export const uploadProducts = multer({
   storage,
   fileFilter,
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
+  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
 }).array('images', 10);
 
 export const uploadSingle = multer({
   storage,
   fileFilter,
-  limits: { fileSize: 5 * 1024 * 1024 },
+  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
 }).single('image');
 
-// Middleware to set upload path
 export function setUploadPath(uploadPath) {
   return (req, res, next) => {
     req.uploadPath = uploadPath;

@@ -18,6 +18,7 @@ import orderRoutes from './routes/orders.js';
 import wishlistRoutes from './routes/wishlist.js';
 import contactRoutes from './routes/contact.js';
 import settingsRoutes from './routes/settings.js';
+import imageRoutes from './routes/images.js';
 
 // Admin routes
 import adminDashboard from './routes/admin/dashboard.js';
@@ -70,13 +71,14 @@ const authLimiter = rateLimit({
   message: { error: 'Trop de tentatives, veuillez réessayer plus tard' },
 });
 
+// Static & persistent image assets (not subject to API rate limiter)
+app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
+app.use('/api/images', imageRoutes);
+
 app.use(generalLimiter);
 app.use(cookieParser());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
-
-// Static files (uploads)
-app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
 // Public API routes
 app.use('/api/auth', authLimiter, authRoutes);

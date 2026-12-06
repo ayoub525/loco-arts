@@ -7,7 +7,7 @@ import { useCart } from '../context/CartContext';
 import ProductCard from '../components/product/ProductCard';
 import Badge from '../components/ui/Badge';
 import Skeleton from '../components/ui/Skeleton';
-import logoMark from '../assets/logo-mark.png';
+import SmartImage from '../components/ui/SmartImage';
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -81,14 +81,14 @@ export default function ProductDetail() {
         {/* Gallery */}
         <div>
           <div className="aspect-square bg-[#0e0e0e] border border-neutral-800 mb-4 overflow-hidden flex items-center justify-center">
-            {product.images?.[activeImage]?.url && product.images[activeImage].url !== '/placeholder-product.jpg' ? (
-              <img src={product.images[activeImage].url} alt={product.name} className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center text-neutral-500">
-                <img src={logoMark} alt="LOCO Arts" className="w-28 h-28 object-contain opacity-30 mb-3" />
-                <span className="text-xs uppercase tracking-[0.25em] font-heading">LOCO ARTS STUDIO</span>
-              </div>
-            )}
+            <SmartImage
+              src={product.images?.[activeImage]?.url}
+              alt={product.name}
+              className="w-full h-full object-cover"
+              logoClassName="w-28 h-28"
+              fallbackLabel="LOCO ARTS STUDIO"
+              loading="eager"
+            />
           </div>
           {product.images?.length > 1 && (
             <div className="grid grid-cols-4 gap-2">
@@ -96,15 +96,14 @@ export default function ProductDetail() {
                 <button
                   key={img.id}
                   onClick={() => setActiveImage(i)}
-                  className={`aspect-square bg-[#0e0e0e] border-2 ${i === activeImage ? 'border-white' : 'border-neutral-800'}`}
+                  className={`aspect-square bg-[#0e0e0e] border-2 overflow-hidden ${i === activeImage ? 'border-white' : 'border-neutral-800'}`}
                 >
-                  {img.url !== '/placeholder-product.jpg' ? (
-                    <img src={img.url} alt="" className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center">
-                      <img src={logoMark} alt="" className="w-8 h-8 opacity-30" />
-                    </div>
-                  )}
+                  <SmartImage
+                    src={img.url}
+                    alt=""
+                    className="w-full h-full object-cover"
+                    logoClassName="w-8 h-8"
+                  />
                 </button>
               ))}
             </div>

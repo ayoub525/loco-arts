@@ -3,7 +3,7 @@ export function errorHandler(err, req, res, _next) {
 
   if (err.name === 'MulterError') {
     if (err.code === 'LIMIT_FILE_SIZE') {
-      return res.status(400).json({ error: 'Le fichier est trop volumineux (max 5 Mo)' });
+      return res.status(400).json({ error: 'Le fichier est trop volumineux (max 10 Mo)' });
     }
     if (err.code === 'LIMIT_FILE_COUNT') {
       return res.status(400).json({ error: 'Trop de fichiers (max 10)' });

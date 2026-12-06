@@ -5,8 +5,8 @@ import { Link } from 'react-router-dom';
 import api from '../../lib/axios';
 import Skeleton from '../../components/ui/Skeleton';
 import { ConfirmModal } from '../../components/ui/Modal';
+import SmartImage from '../../components/ui/SmartImage';
 import toast from 'react-hot-toast';
-import logoMark from '../../assets/logo-mark.png';
 
 export default function AdminProducts() {
   const { t } = useTranslation();
@@ -103,11 +103,12 @@ export default function AdminProducts() {
                   <tr key={p.id} className="hover:bg-neutral-900/50 transition-colors">
                     <td className="p-4 w-16">
                       <div className="w-12 h-14 bg-black border border-neutral-800 flex items-center justify-center overflow-hidden">
-                        {photo && photo !== '/placeholder-product.jpg' ? (
-                          <img src={photo} alt="" className="w-full h-full object-cover" />
-                        ) : (
-                          <img src={logoMark} alt="" className="w-6 h-6 opacity-35" />
-                        )}
+                        <SmartImage
+                          src={photo}
+                          alt={p.name}
+                          className="w-full h-full object-cover"
+                          logoClassName="w-6 h-6"
+                        />
                       </div>
                     </td>
                     <td className="p-4 font-semibold text-white">{p.name}</td>
