@@ -2,88 +2,62 @@ import logoMark from '../../assets/logo-mark.png';
 
 const SWIMMING_FISH = [
   {
-    id: 'fish-1',
-    top: '11%',
-    size: 'w-14 sm:w-20',
-    opacity: 'opacity-[0.055]',
-    duration: '34s',
-    bobDuration: '5.6s',
-    delay: '-4s',
-    bobDelay: '-1.2s',
-    startX: '-12vw',
-    endX: '104vw',
-    bobY: '12px',
-  },
-  {
-    id: 'fish-2',
-    top: '27%',
-    size: 'w-20 sm:w-28',
-    opacity: 'opacity-[0.04]',
-    duration: '44s',
-    bobDuration: '6.8s',
-    delay: '-26s',
-    bobDelay: '-3.1s',
-    startX: '102vw',
-    endX: '-14vw',
-    bobY: '16px',
-  },
-  {
-    id: 'fish-3',
-    top: '45%',
-    size: 'w-10 sm:w-14',
-    opacity: 'opacity-[0.065]',
-    duration: '26s',
-    bobDuration: '4.4s',
-    delay: '-11s',
-    bobDelay: '-0.8s',
-    startX: '6vw',
-    endX: '86vw',
-    bobY: '10px',
-  },
-  {
-    id: 'fish-4',
-    top: '63%',
-    size: 'w-24 sm:w-32',
-    opacity: 'opacity-[0.035]',
-    duration: '50s',
-    bobDuration: '7.4s',
-    delay: '-34s',
-    bobDelay: '-2.4s',
-    startX: '-14vw',
-    endX: '105vw',
-    bobY: '18px',
-  },
-  {
-    id: 'fish-5',
-    top: '79%',
-    size: 'w-12 sm:w-16',
-    opacity: 'opacity-[0.055]',
-    duration: '30s',
-    bobDuration: '5.1s',
-    delay: '-18s',
-    bobDelay: '-4.0s',
-    startX: '88vw',
-    endX: '6vw',
-    bobY: '11px',
-  },
-  {
-    id: 'fish-6',
-    top: '91%',
-    size: 'w-16 sm:w-24',
-    opacity: 'opacity-[0.04]',
-    duration: '39s',
-    bobDuration: '6.2s',
-    delay: '-8s',
-    bobDelay: '-2.0s',
+    id: 'fish-top-lead',
+    topClass: 'top-[116px] md:top-[132px]',
+    size: 'w-12 sm:w-16 md:w-20',
+    opacity: 'opacity-50',
+    duration: '18s',
+    bobDuration: '3.6s',
+    delay: '-3s',
+    bobDelay: '-0.5s',
     startX: '-10vw',
     endX: '102vw',
     bobY: '14px',
+  },
+  {
+    id: 'fish-upper-mid',
+    topClass: 'top-[220px] md:top-[260px]',
+    size: 'w-9 sm:w-12 md:w-14',
+    opacity: 'opacity-30',
+    duration: '23s',
+    bobDuration: '4.2s',
+    delay: '-14s',
+    bobDelay: '-1.8s',
+    startX: '102vw',
+    endX: '-10vw',
+    bobY: '11px',
+  },
+  {
+    id: 'fish-mid',
+    topClass: 'top-[50%]',
+    size: 'w-14 sm:w-20',
+    opacity: 'opacity-20',
+    duration: '28s',
+    bobDuration: '4.8s',
+    delay: '-9s',
+    bobDelay: '-2.6s',
+    startX: '-12vw',
+    endX: '104vw',
+    bobY: '16px',
+  },
+  {
+    id: 'fish-lower',
+    topClass: 'top-[78%]',
+    size: 'w-10 sm:w-14',
+    opacity: 'opacity-25',
+    duration: '24s',
+    bobDuration: '4.0s',
+    delay: '-19s',
+    bobDelay: '-1.1s',
+    startX: '100vw',
+    endX: '-12vw',
+    bobY: '12px',
   },
 ];
 
 /**
  * Ambient decorative layer rendering the LOCO fish mark swimming back and forth
- * across the dark site background with gentle wave bobbing and turnaround flips.
+ * like a fish in the sea, prominently along the top and softly across the site background.
  */
 export default function SwimmingFishBackground() {
   return (
@@ -97,9 +71,8 @@ export default function SwimmingFishBackground() {
         return (
           <div
             key={fish.id}
-            className="absolute left-0 will-change-transform loco-fish-swim"
+            className={`absolute left-0 ${fish.topClass} will-change-transform loco-fish-swim`}
             style={{
-              top: fish.top,
               '--fish-start': fish.startX,
               '--fish-end': fish.endX,
               '--fish-duration': fish.duration,
@@ -127,7 +100,7 @@ export default function SwimmingFishBackground() {
                   src={logoMark}
                   alt=""
                   draggable={false}
-                  className={`${fish.size} h-auto object-contain ${fish.opacity} drop-shadow-[0_0_16px_rgba(255,255,255,0.12)]`}
+                  className={`${fish.size} h-auto object-contain ${fish.opacity} drop-shadow-[0_0_14px_rgba(255,255,255,0.18)]`}
                 />
               </div>
             </div>

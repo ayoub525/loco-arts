@@ -48,13 +48,13 @@
 
 @keyframes locoFishSwim {
   0%, 100% {
-    transform: translate3d(var(--fish-start, -12vw), 0, 0);
+    transform: translate3d(var(--fish-start, -10vw), 0, 0);
   }
   47%, 50% {
-    transform: translate3d(var(--fish-end, 104vw), 0, 0);
+    transform: translate3d(var(--fish-end, 102vw), 0, 0);
   }
   97% {
-    transform: translate3d(var(--fish-start, -12vw), 0, 0);
+    transform: translate3d(var(--fish-start, -10vw), 0, 0);
   }
 }
 
@@ -84,27 +84,27 @@
 
 @keyframes locoFishBob {
   0% {
-    transform: translate3d(0, calc(var(--bob-y, 12px) * -1), 0) rotate(3deg);
+    transform: translate3d(0, var(--bob-y, 14px), 0) rotate(6deg);
   }
   100% {
-    transform: translate3d(0, var(--bob-y, 12px), 0) rotate(-3deg);
+    transform: translate3d(0, calc(var(--bob-y, 14px) * -1), 0) rotate(-6deg);
   }
 }
 
 .loco-fish-swim {
-  animation: locoFishSwim var(--fish-duration, 34s) ease-in-out var(--fish-delay, 0s) infinite;
+  animation: locoFishSwim var(--fish-duration, 18s) ease-in-out var(--fish-delay, 0s) infinite;
 }
 
 .loco-fish-flip-lr {
-  animation: locoFishFlipLR var(--fish-duration, 34s) ease-in-out var(--fish-delay, 0s) infinite;
+  animation: locoFishFlipLR var(--fish-duration, 18s) ease-in-out var(--fish-delay, 0s) infinite;
 }
 
 .loco-fish-flip-rl {
-  animation: locoFishFlipRL var(--fish-duration, 34s) ease-in-out var(--fish-delay, 0s) infinite;
+  animation: locoFishFlipRL var(--fish-duration, 18s) ease-in-out var(--fish-delay, 0s) infinite;
 }
 
 .loco-fish-bob {
-  animation: locoFishBob var(--bob-duration, 5.5s) ease-in-out var(--bob-delay, 0s) infinite alternate;
+  animation: locoFishBob var(--bob-duration, 3.6s) ease-in-out var(--bob-delay, 0s) infinite alternate;
 }
 
 @media (prefers-reduced-motion: reduce) {
