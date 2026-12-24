@@ -5,11 +5,9 @@ import { useQuery } from '@tanstack/react-query';
 import api from '../lib/axios';
 import { useCart } from '../context/CartContext';
 import ProductCard from '../components/product/ProductCard';
-import Product360Viewer from '../components/product/Product360Viewer';
 import Badge from '../components/ui/Badge';
 import Skeleton from '../components/ui/Skeleton';
 import SmartImage from '../components/ui/SmartImage';
-import { resolveProduct360Frames } from '../lib/sneaker360';
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -19,7 +17,6 @@ export default function ProductDetail() {
   const [selectedColor, setSelectedColor] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
-  const [viewMode, setViewMode] = useState('360');
 
   const { data, isLoading } = useQuery({
     queryKey: ['product', slug],
@@ -54,8 +51,6 @@ export default function ProductDetail() {
   const colors = [...new Set(product.variants.map(v => v.color).filter(Boolean))];
   const hasStock = product.variants.some(v => v.isAvailable && v.stock > 0);
   const hasDiscount = product.oldPrice && product.oldPrice > product.price;
-  const spin360 = resolveProduct360Frames(product);
-  const has360 = Boolean(spin360?.frames?.length);
 
   const getVariant = () => {
     return product.variants.find(v =>
@@ -83,68 +78,35 @@ export default function ProductDetail() {
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-        {/* Gallery / Interactive 360° Viewer */}
+        {/* Gallery */}
         <div>
-          {has360 && (
-            <div className="flex items-center gap-2 mb-3">
-              <button
-                type="button"
-                onClick={() => setViewMode('360')}
-                className={`px-4 py-2 text-xs font-heading font-bold uppercase tracking-widest border transition-colors ${
-                  viewMode === '360'
-                    ? 'bg-white text-black border-white'
-                    : 'bg-[#0d0d0d] text-neutral-300 border-neutral-800 hover:border-white'
-                }`}
-              >
-                ↻ Vue 360° (8 Angles)
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('photos')}
-                className={`px-4 py-2 text-xs font-heading font-bold uppercase tracking-widest border transition-colors ${
-                  viewMode === 'photos'
-                    ? 'bg-white text-black border-white'
-                    : 'bg-[#0d0d0d] text-neutral-300 border-neutral-800 hover:border-white'
-                }`}
-              >
-                Photos
-              </button>
+          <div className="aspect-square bg-[#0e0e0e] border border-neutral-800 mb-4 overflow-hidden flex items-center justify-center">
+            <SmartImage
+              src={product.images?.[activeImage]?.url}
+              alt={product.name}
+              className="w-full h-full object-cover"
+              logoClassName="w-28 h-28"
+              fallbackLabel="LOCO ARTS STUDIO"
+              loading="eager"
+            />
+          </div>
+          {product.images?.length > 1 && (
+            <div className="grid grid-cols-4 gap-2">
+              {product.images.map((img, i) => (
+                <button
+                  key={img.id}
+                  onClick={() => setActiveImage(i)}
+                  className={`aspect-square bg-[#0e0e0e] border-2 overflow-hidden ${i === activeImage ? 'border-white' : 'border-neutral-800'}`}
+                >
+                  <SmartImage
+                    src={img.url}
+                    alt=""
+                    className="w-full h-full object-cover"
+                    logoClassName="w-8 h-8"
+                  />
+                </button>
+              ))}
             </div>
-          )}
-
-          {has360 && viewMode === '360' ? (
-            <Product360Viewer frames={spin360.frames} productName={product.name} />
-          ) : (
-            <>
-              <div className="aspect-square bg-[#0e0e0e] border border-neutral-800 mb-4 overflow-hidden flex items-center justify-center">
-                <SmartImage
-                  src={product.images?.[activeImage]?.url}
-                  alt={product.name}
-                  className="w-full h-full object-cover"
-                  logoClassName="w-28 h-28"
-                  fallbackLabel="LOCO ARTS STUDIO"
-                  loading="eager"
-                />
-              </div>
-              {product.images?.length > 1 && (
-                <div className="grid grid-cols-4 gap-2">
-                  {product.images.map((img, i) => (
-                    <button
-                      key={img.id}
-                      onClick={() => setActiveImage(i)}
-                      className={`aspect-square bg-[#0e0e0e] border-2 overflow-hidden ${i === activeImage ? 'border-white' : 'border-neutral-800'}`}
-                    >
-                      <SmartImage
-                        src={img.url}
-                        alt=""
-                        className="w-full h-full object-cover"
-                        logoClassName="w-8 h-8"
-                      />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </>
           )}
         </div>
 
