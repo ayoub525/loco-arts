@@ -1,15 +1,18 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import api from '../lib/axios';
 import ProductCard from '../components/product/ProductCard';
+import Product360Viewer from '../components/product/Product360Viewer';
 import { ProductCardSkeleton } from '../components/ui/Skeleton';
-import logoFull from '../assets/logo.png';
+import { SNEAKER_360_COLLECTION } from '../lib/sneaker360';
 import logoMark from '../assets/logo-mark.png';
 import logoWordmark from '../assets/logo-wordmark.png';
 
 export default function Home() {
   const { t } = useTranslation();
+  const [activeShowcaseIdx, setActiveShowcaseIdx] = useState(0);
 
   const { data: featured, isLoading: loadingFeatured } = useQuery({
     queryKey: ['featured-products'],
@@ -70,36 +73,51 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right: Sleek Logo Showcase Frame */}
+          {/* Right: Interactive 360° Sneaker Showcase */}
           <div className="animate-fade-in">
-            <div className="relative aspect-[4/4] max-w-lg mx-auto bg-black border border-neutral-800 p-8 md:p-12 flex flex-col items-center justify-center overflow-hidden group">
-              {/* Geometric corner brackets */}
-              <span className="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-white/60" />
-              <span className="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-white/60" />
-              <span className="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-white/60" />
-              <span className="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-white/60" />
+            <div className="relative max-w-lg mx-auto bg-[#0a0a0a] border border-neutral-800 p-4 md:p-6">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-2">
+                  <img src={logoMark} alt="" className="w-4 h-4 object-contain opacity-80" />
+                  <span className="text-[10px] font-heading uppercase tracking-[0.25em] text-neutral-300">
+                    {SNEAKER_360_COLLECTION[activeShowcaseIdx].name}
+                  </span>
+                </div>
+                <span className="text-[10px] font-heading uppercase tracking-[0.2em] text-neutral-500">
+                  {SNEAKER_360_COLLECTION[activeShowcaseIdx].colorway}
+                </span>
+              </div>
 
-              {/* Subtle background pattern marks */}
-              <img
-                src={logoMark}
-                alt=""
-                className="absolute -top-10 -right-10 w-40 h-40 object-contain opacity-[0.06] rotate-12 pointer-events-none"
-              />
-              <img
-                src={logoMark}
-                alt=""
-                className="absolute -bottom-10 -left-10 w-40 h-40 object-contain opacity-[0.06] -rotate-12 pointer-events-none"
-              />
-
-              <img
-                src={logoFull}
-                alt="LOCO Arts Studio"
-                className="w-full max-w-[340px] object-contain group-hover:scale-105 transition-transform duration-700"
+              <Product360Viewer
+                frames={SNEAKER_360_COLLECTION[activeShowcaseIdx].frames}
+                productName={SNEAKER_360_COLLECTION[activeShowcaseIdx].name}
+                autoPlay
+                compact
               />
 
-              <div className="mt-6 pt-5 border-t border-neutral-900 w-full flex items-center justify-between text-[10px] font-heading uppercase tracking-[0.25em] text-neutral-500">
-                <span>HANDMADE IN TUNIS</span>
-                <span>LIVRAISON 48H · 8 DT</span>
+              {/* Model switcher for the 3 Kilim sneakers */}
+              <div className="grid grid-cols-3 gap-2 mt-3">
+                {SNEAKER_360_COLLECTION.map((model, idx) => (
+                  <button
+                    key={model.key}
+                    type="button"
+                    onClick={() => setActiveShowcaseIdx(idx)}
+                    className={`flex items-center gap-2 p-2 border text-left transition-all ${
+                      idx === activeShowcaseIdx
+                        ? 'border-white bg-white text-black'
+                        : 'border-neutral-800 bg-[#111] text-neutral-300 hover:border-neutral-600'
+                    }`}
+                  >
+                    <img
+                      src={model.hero}
+                      alt={model.name}
+                      className="w-9 h-9 object-cover bg-[#eaeaea] flex-shrink-0"
+                    />
+                    <span className="text-[10px] font-heading font-bold uppercase tracking-wider leading-tight line-clamp-2">
+                      {model.colorway}
+                    </span>
+                  </button>
+                ))}
               </div>
             </div>
           </div>

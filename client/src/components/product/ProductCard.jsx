@@ -1,26 +1,57 @@
+import { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Badge from '../ui/Badge';
 import SmartImage from '../ui/SmartImage';
 import logoMark from '../../assets/logo-mark.png';
+import { resolveProduct360Frames } from '../../lib/sneaker360';
 
 export default function ProductCard({ product }) {
   const { t } = useTranslation();
-  const image = product.images?.[0]?.url;
+  const rawImage = product.images?.[0]?.url;
+  const spin360 = resolveProduct360Frames(product);
+  const frames = spin360?.frames || [];
+  const hasRealImage = rawImage && rawImage !== '/placeholder-product.jpg';
+  const defaultSrc = hasRealImage ? rawImage : spin360?.hero || frames[1] || rawImage;
+
+  const [hoverFrame, setHoverFrame] = useState(null);
+  const cardRef = useRef(null);
+
   const hasStock = product.variants?.some((v) => v.isAvailable && v.stock > 0);
   const hasDiscount = product.oldPrice && product.oldPrice > product.price;
 
+  const handleMouseMove = (e) => {
+    if (!frames.length || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const ratio = Math.min(0.999, Math.max(0, (e.clientX - rect.left) / rect.width));
+    setHoverFrame(Math.floor(ratio * frames.length));
+  };
+
+  const activeSrc = hoverFrame !== null && frames[hoverFrame] ? frames[hoverFrame] : defaultSrc;
+
   return (
     <Link to={`/produit/${product.slug}`} className="group block animate-slide-up">
-      {/* Image */}
-      <div className="relative aspect-[3/4] bg-[#0f0f0f] border border-neutral-800/80 group-hover:border-white/50 overflow-hidden mb-3 transition-colors duration-300">
+      {/* Image with interactive 360° hover scrub */}
+      <div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={() => setHoverFrame(null)}
+        className="relative aspect-[3/4] bg-[#eaeaea] border border-neutral-800/80 group-hover:border-white/50 overflow-hidden mb-3 transition-colors duration-300"
+      >
         <SmartImage
-          src={image}
+          src={activeSrc}
           alt={product.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-cover transition-transform duration-300"
           logoClassName="w-20 h-20 group-hover:opacity-60 group-hover:scale-110 transition-all duration-500"
           fallbackLabel="LOCO ARTS"
         />
+
+        {/* 360° indicator badge */}
+        {frames.length > 0 && (
+          <span className="absolute top-2 right-2 px-2 py-0.5 bg-black/75 text-white text-[9px] font-heading font-bold uppercase tracking-widest">
+            {hoverFrame !== null ? `${hoverFrame * 45}°` : '360°'}
+          </span>
+        )}
 
         {/* Corner monogram watermark */}
         <img
