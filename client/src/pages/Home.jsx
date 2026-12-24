@@ -27,9 +27,9 @@ export default function Home() {
   });
 
   return (
-    <div className="bg-[#050505] text-white">
+    <div className="text-white">
       {/* HERO SECTION */}
-      <section className="relative min-h-[88vh] flex items-center bg-[#050505] bg-loco-grid overflow-hidden border-b border-neutral-900">
+      <section className="relative min-h-[88vh] flex items-center bg-loco-grid overflow-hidden border-b border-neutral-900">
         {/* Subtle radial spotlight */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(255,255,255,0.08),transparent_55%)] pointer-events-none" />
         {/* Giant background watermark */}
@@ -120,7 +120,7 @@ export default function Home() {
       </div>
 
       {/* FEATURED PRODUCTS */}
-      <section className="section-padding bg-[#050505]">
+      <section className="section-padding">
         <div className="container-custom">
           <div className="flex flex-col items-center mb-12">
             <img src={logoMark} alt="" className="w-8 h-8 object-contain opacity-60 mb-3" />
@@ -139,7 +139,7 @@ export default function Home() {
       </section>
 
       {/* CATEGORIES */}
-      <section className="section-padding bg-[#0a0a0a] border-y border-neutral-900">
+      <section className="section-padding bg-white/[0.02] border-y border-neutral-900">
         <div className="container-custom">
           <h2 className="font-heading font-black text-3xl md:text-4xl text-center mb-12">{t('home.categories')}</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
@@ -173,7 +173,7 @@ export default function Home() {
 
       {/* NEW ARRIVALS */}
       {newArrivals?.length > 0 && (
-        <section className="section-padding bg-[#050505]">
+        <section className="section-padding">
           <div className="container-custom">
             <h2 className="font-heading font-black text-3xl md:text-4xl text-center mb-12">{t('home.newArrivals')}</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
@@ -187,7 +187,7 @@ export default function Home() {
       )}
 
       {/* BRAND STORY */}
-      <section className="section-padding bg-[#0a0a0a] border-t border-neutral-900">
+      <section className="section-padding bg-white/[0.02] border-t border-neutral-900">
         <div className="container-custom grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <p className="font-heading text-xs uppercase tracking-[0.3em] text-neutral-500 mb-3">CR.EATIVE STUDIO</p>
@@ -208,7 +208,7 @@ export default function Home() {
       </section>
 
       {/* SERVICES */}
-      <section className="section-padding bg-black text-white border-t border-neutral-900">
+      <section className="section-padding bg-black/65 text-white border-t border-neutral-900">
         <div className="container-custom">
           <h2 className="font-heading font-black text-3xl md:text-4xl text-center mb-12">{t('home.servicesTitle')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

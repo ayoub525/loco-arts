@@ -28,7 +28,7 @@ export default function Navbar() {
   return (
     <>
       {/* Top bar */}
-      <div className="bg-black border-b border-neutral-900 text-white text-[11px] md:text-xs text-center py-2 font-body tracking-wider px-4 flex items-center justify-center gap-2">
+      <div className="relative z-20 bg-black border-b border-neutral-900 text-white text-[11px] md:text-xs text-center py-2 font-body tracking-wider px-4 flex items-center justify-center gap-2">
         <img src={logoMark} alt="" className="w-3.5 h-3.5 object-contain opacity-80 hidden sm:inline" />
         <span>{t('home.freeShipping')}</span>
         <img src={logoMark} alt="" className="w-3.5 h-3.5 object-contain opacity-80 hidden sm:inline" />

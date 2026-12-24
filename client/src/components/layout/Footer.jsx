@@ -7,7 +7,7 @@ export default function Footer() {
   const { t } = useTranslation();
 
   return (
-    <footer className="bg-black text-white border-t border-neutral-800 relative overflow-hidden">
+    <footer className="bg-black text-white border-t border-neutral-800 relative z-10 overflow-hidden">
       {/* Subtle geometric logo watermark */}
       <img
         src={logoMark}

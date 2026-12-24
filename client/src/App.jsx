@@ -5,6 +5,7 @@ import { useAuth } from './context/AuthContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import AdminLayout from './components/layout/AdminLayout';
+import SwimmingFishBackground from './components/layout/SwimmingFishBackground';
 
 // Public pages
 import Home from './pages/Home';
@@ -93,9 +94,10 @@ export default function App() {
       <Route
         path="*"
         element={
-          <div className="min-h-screen flex flex-col">
+          <div className="min-h-screen flex flex-col relative">
+            <SwimmingFishBackground />
             <Navbar />
-            <main className="flex-1">
+            <main className="flex-1 relative z-10">
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/boutique" element={<Shop />} />
